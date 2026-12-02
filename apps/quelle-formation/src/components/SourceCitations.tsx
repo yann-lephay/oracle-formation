@@ -1,6 +1,6 @@
 import { ExternalLink } from "lucide-react";
 
-interface Source {
+export interface Source {
   label: string;
   url?: string;
   date: string;

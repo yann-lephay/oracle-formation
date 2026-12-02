@@ -95,7 +95,7 @@ export default function HomePage() {
             </h1>
 
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Comparez <strong className="text-foreground">14 organismes certifiés Qualiopi</strong>,
+              Comparez <strong className="text-foreground">{organismes.length} organismes certifiés Qualiopi</strong>,
               20 domaines de formation et trouvez le meilleur financement CPF.
               100 % indépendant, 100 % gratuit.
             </p>
@@ -107,7 +107,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-success" />
-                14 organismes certifiés Qualiopi
+                {organismes.length} organismes certifiés Qualiopi
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-success" />
@@ -129,7 +129,7 @@ export default function HomePage() {
             {[
               { value: "38,9M", label: "Titulaires CPF en France", icon: Users },
               { value: "20+", label: "Domaines de formation", icon: BookOpen },
-              { value: "14", label: "Organismes comparés", icon: Award },
+              { value: organismes.length, label: "Organismes comparés", icon: Award },
               { value: "100%", label: "Indépendant et gratuit", icon: Shield },
             ].map((stat) => (
               <div key={stat.label} className="glass-card p-5 text-center">
@@ -473,11 +473,8 @@ export default function HomePage() {
               Comment choisir sa formation professionnelle en 2026 ?
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              Le marché de la formation professionnelle en France compte plus de{" "}
-              <strong>16 000 organismes certifiés Qualiopi</strong> et{" "}
-              <strong>38,9 millions de titulaires de CPF</strong>. Face à cette offre
-              pléthorique, QuelleFormation.fr vous aide à comparer les meilleurs organismes
-              selon des critères objectifs : prix, durée, certifications, avis d&apos;anciens
+              QuelleFormationPro.fr vous aide à comparer les organismes selon leurs prix,
+              la durée des formations, les certifications, les avis d&apos;anciens
               étudiants et éligibilité aux financements (CPF, OPCO, France Travail).
             </p>
             <p className="text-muted-foreground leading-relaxed">

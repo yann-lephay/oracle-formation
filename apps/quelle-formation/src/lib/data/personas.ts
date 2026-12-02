@@ -1,5 +1,14 @@
+import type { Source } from "@/components/SourceCitations";
+import {
+    cpfSource,
+    franceTravailSource,
+    ptpSource,
+} from "./editorial-sources";
+
 export interface Persona {
     slug: string;
+    updatedAt?: string;
+    sources?: Source[];
     name: string;
     description: string;
     icon: string;
@@ -15,6 +24,8 @@ export interface Persona {
 export const personas: Persona[] = [
     {
         slug: "reconversion",
+        updatedAt: "2026-12-02",
+        sources: [ptpSource, franceTravailSource],
         name: "Reconversion professionnelle",
         description:
             "Vous changez de métier ? Les formations certifiantes (RNCP) avec accompagnement carrière sont idéales pour réussir votre transition, quel que soit votre âge ou parcours.",
@@ -34,9 +45,9 @@ export const personas: Persona[] = [
             { slug: "studi", reason: "Formations longues certifiantes à prix compétitif, 100 % en ligne" },
         ],
         budgetTips: [
-            "Utilisez le PTP (Projet de Transition Professionnelle) pour maintenir votre salaire pendant la formation",
+            "Étudiez le Projet de transition professionnelle (PTP) pour vous former sur le temps de travail en conservant une rémunération",
             "Combinez CPF + abondement employeur pour couvrir le coût total",
-            "Les demandeurs d'emploi peuvent cumuler CPF + AIF (France Travail)",
+            "Si vous êtes demandeur d’emploi et que votre CPF est insuffisant, demandez un abondement France Travail sur Mon Compte Formation",
             "Certains organismes proposent le paiement en 10-12 fois sans frais",
         ],
         metaTitle: "Formations pour Reconversion Professionnelle 2026 — Comparatif",
@@ -53,15 +64,17 @@ export const personas: Persona[] = [
             },
             {
                 question: "Comment financer sa reconversion en tant que salarié ?",
-                answer: "Le PTP (Projet de Transition Professionnelle) est le dispositif le plus avantageux : il finance la formation ET maintient 100 % de votre salaire. Conditions : 24 mois d'ancienneté dont 12 dans l'entreprise actuelle.",
+                answer: "Sur le temps de travail, un PTP accepté maintient 100 % du salaire moyen de référence jusqu’à 2 SMIC. Au-delà, la rémunération est dégressive selon la durée du congé.",
             },
         ],
     },
     {
         slug: "demandeur-emploi",
+        updatedAt: "2026-12-02",
+        sources: [cpfSource, franceTravailSource],
         name: "Demandeurs d'emploi",
         description:
-            "France Travail propose plusieurs aides pour financer une formation qualifiante. Combinez CPF, AIF et aides régionales pour vous former sans reste à charge.",
+            "France Travail propose plusieurs aides pour financer une formation. Selon votre projet et votre situation, examinez l’abondement CPF, l’AIF et les aides régionales.",
         icon: "Search",
         challenges: [
             "Financer la formation avec un budget limité",
@@ -78,8 +91,8 @@ export const personas: Persona[] = [
             { slug: "wild-code-school", reason: "Formations intensives avec accompagnement vers l'emploi" },
         ],
         budgetTips: [
-            "Les demandeurs d'emploi sont dispensés de la participation forfaitaire CPF de 100 €",
-            "L'AIF (Aide Individuelle à la Formation) de France Travail peut couvrir le reste à charge",
+            "Les demandeurs d'emploi sont dispensés de la participation forfaitaire CPF de 150 €",
+            "France Travail peut examiner une demande d’AIF en fonction de votre projet. Une demande d’abondement CPF déposée sur Mon Compte Formation reçoit une réponse sous 10 jours ouvrés.",
             "Vos allocations ARE sont maintenues pendant la formation (statut AREF)",
             "Certaines Régions proposent des aides complémentaires — renseignez-vous auprès de votre conseiller",
         ],
@@ -93,7 +106,7 @@ export const personas: Persona[] = [
             },
             {
                 question: "L'AIF couvre-t-elle 100 % du coût de la formation ?",
-                answer: "L'AIF peut couvrir tout ou partie du reste à charge après CPF. Le montant est décidé au cas par cas par votre conseiller France Travail. En pratique, la combinaison CPF + AIF couvre souvent 100 % du coût.",
+                answer: "L’AIF peut couvrir tout ou partie des frais pédagogiques. France Travail examine le devis au regard de votre projet de retour à l’emploi.",
             },
             {
                 question: "Quelles formations sont les plus demandées par les employeurs ?",

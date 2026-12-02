@@ -1,3 +1,4 @@
+import { SourceCitations } from "@/components/SourceCitations";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -135,6 +136,7 @@ export default async function GuidePage({ params }: PageProps) {
                                 </p>
                             </div>
                         ))}
+                        {guide.sources && <SourceCitations sources={guide.sources} />}
                     </div>
                 </div>
             </section>

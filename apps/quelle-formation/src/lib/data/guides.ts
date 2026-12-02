@@ -1,5 +1,18 @@
+import type { Source } from "@/components/SourceCitations";
+import {
+    bilanSource,
+    certificationCpfSource,
+    cpfHistorySources,
+    cpfSource,
+    franceTravailSource,
+    ptpSource,
+    qualiopiSources,
+    rncpSources,
+} from "./editorial-sources";
+
 export interface Guide {
     slug: string;
+    sources?: Source[];
     title: string;
     shortTitle: string;
     description: string;
@@ -26,7 +39,8 @@ export const guides: Guide[] = [
             "Le guide complet pour utiliser votre Compte Personnel de Formation : solde, éligibilité, démarches et alternatives (OPCO, France Travail, plan de développement).",
         category: "financement",
         publishedAt: "2026-01-10",
-        updatedAt: "2026-03-01",
+        updatedAt: "2026-12-02",
+        sources: [cpfSource, ...cpfHistorySources, certificationCpfSource, franceTravailSource],
         readingTime: "10 min",
         metaTitle: "Financer sa Formation CPF 2026 : Guide",
         metaDescription:
@@ -41,22 +55,22 @@ export const guides: Guide[] = [
             {
                 title: "Comment consulter son solde CPF ?",
                 content:
-                    "Rendez-vous sur moncompteformation.gouv.fr ou sur l'application mobile Mon Compte Formation. Connectez-vous avec FranceConnect (identifiants impôts, Ameli ou identité numérique La Poste). Votre solde disponible s'affiche en euros. Attention : depuis 2023, une participation forfaitaire de 100 € est demandée pour toute inscription CPF (sauf demandeurs d'emploi). Vérifiez également que votre employeur n'a pas effectué un abondement complémentaire.",
+                    "Rendez-vous sur moncompteformation.gouv.fr ou sur l'application mobile Mon Compte Formation. Connectez-vous avec FranceConnect (identifiants impôts, Ameli ou identité numérique La Poste). Votre solde disponible s'affiche en euros. Instaurée le 2 mai 2024 à cent euros, la participation forfaitaire CPF est passée à 103,20 € le 1er janvier 2026, puis à 150 € le 2 avril 2026. Des exonérations s’appliquent, notamment pour les demandeurs d’emploi. Vérifiez également que votre employeur n'a pas effectué un abondement complémentaire.",
             },
             {
                 title: "Quelles formations sont éligibles au CPF ?",
                 content:
-                    "Pour être éligible au CPF, une formation doit être certifiante et inscrite au RNCP (Répertoire National des Certifications Professionnelles) ou au RS (Répertoire Spécifique). Les formations courtes non certifiantes ne sont pas éligibles. En pratique, la majorité des formations en développement web, data, marketing digital, cybersécurité et gestion de projet proposées par les organismes de notre comparatif sont éligibles CPF. Vérifiez toujours l'éligibilité sur moncompteformation.gouv.fr avant de vous engager.",
+                    "Pour une formation certifiante, vérifiez qu’elle prépare à une certification active au RNCP ou au Répertoire spécifique (RS), que le prestataire est habilité et que l’offre figure sur Mon Compte Formation. D’autres actions sont éligibles sous conditions, comme un bilan de compétences ou une VAE.",
             },
             {
                 title: "Les étapes pour utiliser son CPF",
                 content:
-                    "1. Consultez votre solde sur moncompteformation.gouv.fr. 2. Recherchez la formation souhaitée sur la plateforme. 3. Comparez les offres (prix, durée, organisme, avis). 4. Cliquez sur « S'inscrire à cette formation ». 5. Validez votre identité et payez le reste à charge éventuel (participation de 100 € + complément si le prix dépasse votre solde). 6. L'organisme valide votre inscription sous 2 jours ouvrés. 7. Un délai de rétractation de 14 jours s'applique après validation.",
+                    "1. Consultez votre solde sur moncompteformation.gouv.fr. 2. Recherchez la formation souhaitée sur la plateforme. 3. Comparez les offres (prix, durée, organisme, avis). 4. Cliquez sur « S'inscrire à cette formation ». 5. Validez votre identité, vérifiez le montant affiché et réglez le reste à payer éventuel. Sauf exonération, la participation de 150 € est comprise dans ce montant. 6. L'organisme valide votre inscription sous 2 jours ouvrés. 7. Un délai de rétractation de 14 jours s'applique après validation.",
             },
             {
                 title: "Les alternatives au CPF",
                 content:
-                    "Si votre solde CPF est insuffisant, plusieurs alternatives existent. Les OPCO (Opérateurs de Compétences) peuvent cofinancer la formation de salariés en entreprise. France Travail (ex-Pôle Emploi) propose l'AIF (Aide Individuelle à la Formation) pour les demandeurs d'emploi. Le plan de développement des compétences de votre entreprise peut prendre en charge tout ou partie du coût. Enfin, certaines régions proposent des aides spécifiques. L'idéal est souvent de combiner CPF + une autre source de financement.",
+                    "France Travail examine une demande d’Aide individuelle à la formation (AIF) au regard du projet de retour à l’emploi. Pour une formation éligible sur Mon Compte Formation avec un solde insuffisant, vous pouvez y demander un abondement CPF. France Travail répond à cette demande d’abondement sous 10 jours ouvrés. Pour les salariés, un abondement de l’employeur, un cofinancement de l’OPCO ou le plan de développement des compétences sont aussi des pistes. Certaines régions proposent des aides spécifiques.",
             },
         ],
         faq: [
@@ -66,7 +80,7 @@ export const guides: Guide[] = [
             },
             {
                 question: "Un demandeur d'emploi peut-il utiliser son CPF ?",
-                answer: "Oui. Les demandeurs d'emploi conservent leurs droits CPF et sont dispensés de la participation forfaitaire de 100 €. Ils peuvent aussi combiner CPF et AIF (France Travail).",
+                answer: "Oui. Les demandeurs d’emploi conservent leurs droits CPF et sont dispensés de la participation forfaitaire de 150 €. Si leurs droits sont insuffisants, ils peuvent demander un abondement France Travail sur Mon Compte Formation.",
             },
             {
                 question: "Faut-il l'accord de son employeur pour utiliser le CPF ?",
@@ -90,7 +104,8 @@ export const guides: Guide[] = [
             "La certification Qualiopi est obligatoire pour les organismes de formation depuis 2022. Que garantit-elle ? Comment la vérifier ? Ce guide vous explique tout.",
         category: "certifications",
         publishedAt: "2026-01-20",
-        updatedAt: "2026-03-01",
+        updatedAt: "2026-12-02",
+        sources: [...qualiopiSources],
         readingTime: "7 min",
         metaTitle: "Certification Qualiopi 2026 : Guide",
         metaDescription:
@@ -105,7 +120,7 @@ export const guides: Guide[] = [
             {
                 title: "Les 7 critères du Référentiel National Qualité",
                 content:
-                    "Qualiopi évalue les organismes sur 7 critères : 1) Les conditions d'information du public. 2) L'identification précise des objectifs et l'adaptation aux bénéficiaires. 3) L'adaptation des prestations et des modalités d'accueil. 4) L'adéquation des moyens pédagogiques, techniques et d'encadrement. 5) La qualification et le développement des compétences des personnels. 6) L'inscription dans l'environnement professionnel. 7) Le recueil et la prise en compte des appréciations et réclamations.",
+                    "Le référentiel révisé par le décret n° 2026-728 est applicable depuis le 1er novembre 2026. Le ministère du Travail en détaille les indicateurs dans le guide de lecture V10 de novembre 2026. Qualiopi évalue les organismes sur 7 critères : 1) Les conditions d'information du public. 2) L'identification précise des objectifs et l'adaptation aux bénéficiaires. 3) L'adaptation des prestations et des modalités d'accueil. 4) L'adéquation des moyens pédagogiques, techniques et d'encadrement. 5) La qualification et le développement des compétences des personnels. 6) L'inscription dans l'environnement professionnel. 7) Le recueil et la prise en compte des appréciations et réclamations.",
             },
             {
                 title: "Comment vérifier qu'un organisme est certifié Qualiopi ?",
@@ -146,7 +161,8 @@ export const guides: Guide[] = [
             "Vous envisagez une reconversion ? Ce guide détaille les étapes clés : bilan de compétences, choix de formation, financement et insertion professionnelle.",
         category: "orientation",
         publishedAt: "2026-02-01",
-        updatedAt: "2026-03-01",
+        updatedAt: "2026-12-02",
+        sources: [bilanSource, ptpSource, franceTravailSource],
         readingTime: "12 min",
         metaTitle: "Reconversion Professionnelle 2026 : Guide",
         metaDescription:
@@ -156,12 +172,12 @@ export const guides: Guide[] = [
             {
                 title: "Pourquoi se reconvertir en 2026 ?",
                 content:
-                    "La reconversion professionnelle n'est plus un tabou — c'est devenu une étape normale d'une carrière. En France, 1 actif sur 4 a changé de métier au cours des 5 dernières années selon France Compétences. Les motivations principales : quête de sens (47 %), meilleure rémunération (32 %), conditions de travail (28 %), envie d'entreprendre (18 %). Les métiers du numérique (développeur, data analyst, UX designer, cybersécurité) restent les plus plébiscités pour les reconversions en 2026.",
+                    "La reconversion professionnelle peut répondre à plusieurs besoins : retrouver du sens, améliorer ses conditions de travail ou sa rémunération, ou préparer un projet d’entreprise. Clarifiez ce que vous souhaitez changer avant de choisir un métier et une formation.",
             },
             {
                 title: "Étape 1 — Le bilan de compétences",
                 content:
-                    "Avant de foncer dans une formation, réalisez un bilan de compétences. Ce dispositif (finançable par le CPF, coût moyen : 1 500 – 3 000 €) vous aide à identifier vos compétences transférables, vos motivations profondes et les métiers qui vous correspondent. Il dure 24 heures réparties sur 2 à 3 mois. À l'issue, vous disposez d'un plan d'action concret. Alternative gratuite : les conseillers en évolution professionnelle (CEP), accessibles via France Travail ou l'APEC.",
+                    "Avant de choisir une formation, envisagez un bilan de compétences pour identifier vos compétences transférables, vos motivations et les métiers qui vous correspondent. Le bilan dure au maximum 24 heures. Pour un bilan de compétences, vous pouvez mobiliser au maximum 1 600 € de droits CPF issus de l’alimentation annuelle, hors cofinancements. Vous devez aussi ne pas avoir bénéficié d’un financement de bilan de compétences par un financeur public, mutualisé ou un fonds d’assurance formation au cours des 5 années précédant la demande. Alternative gratuite : le conseil en évolution professionnelle (CEP).",
             },
             {
                 title: "Étape 2 — Choisir sa formation",
@@ -171,18 +187,18 @@ export const guides: Guide[] = [
             {
                 title: "Étape 3 — Financer sa reconversion",
                 content:
-                    "Plusieurs dispositifs sont cumulables : le CPF (jusqu'à 5 000 €), le projet de transition professionnelle (PTP, ex-CIF) qui maintient votre salaire pendant la formation, l'AIF de France Travail pour les demandeurs d'emploi, les aides régionales, et le plan de développement des compétences de votre employeur. Le PTP est le dispositif le plus avantageux pour les salariés : il finance la formation ET maintient 100 % du salaire (si < 2x SMIC) pendant toute la durée.",
+                    "Si le dossier est accepté et que la formation se déroule sur le temps de travail, le PTP maintient 100 % du salaire moyen de référence jusqu’à 2 SMIC. Au-delà, le taux est de 90 % la première année (ou les 1 200 premières heures en cas de formation à temps partiel ou discontinue), puis de 60 %, avec un plancher de 2 SMIC. Selon votre situation, explorez aussi le CPF, les aides régionales ou le plan de développement des compétences de votre employeur. France Travail examine une demande d’Aide individuelle à la formation (AIF) au regard du projet de retour à l’emploi. Pour une formation éligible sur Mon Compte Formation avec un solde insuffisant, vous pouvez y demander un abondement CPF. France Travail répond à cette demande d’abondement sous 10 jours ouvrés.",
             },
             {
                 title: "Étape 4 — Réussir son insertion professionnelle",
                 content:
-                    "La formation n'est que la première moitié du chemin. Pour maximiser vos chances d'insertion : constituez un portfolio de projets concrets pendant la formation, activez votre réseau LinkedIn dès le premier jour, participez aux événements tech de votre ville, candidatez avant même la fin de la formation. Les bootcamps affichent en moyenne 80-90 % de taux d'emploi à 6 mois pour les profils motivés. Les formations longues offrent souvent un accompagnement carrière post-formation.",
+                    "La formation n'est que la première moitié du chemin. Pour maximiser vos chances d'insertion : constituez un portfolio de projets concrets pendant la formation, activez votre réseau LinkedIn dès le premier jour, participez aux événements tech de votre ville, candidatez avant même la fin de la formation. Demandez à l’organisme comment il mesure l’insertion de ses dernières promotions et quels types de postes elles ont obtenus. Les formations longues offrent souvent un accompagnement carrière post-formation.",
             },
         ],
         faq: [
             {
                 question: "Peut-on se reconvertir après 40 ans ?",
-                answer: "Absolument. 35 % des reconversions concernent des personnes de plus de 40 ans. L'expérience professionnelle antérieure est un atout, pas un handicap. Les soft skills acquises (gestion de projet, communication, résolution de problèmes) sont très valorisées par les employeurs.",
+                answer: "Oui. Appuyez-vous sur votre expérience professionnelle pour identifier les compétences transférables à votre nouveau métier. Les soft skills acquises (gestion de projet, communication, résolution de problèmes) sont très valorisées par les employeurs.",
             },
             {
                 question: "Combien de temps dure une reconversion ?",
@@ -262,7 +278,8 @@ export const guides: Guide[] = [
             "RNCP, RS, VAE, Qualiopi : le monde des certifications professionnelles peut sembler obscur. Ce guide clarifie chaque sigle et vous aide à faire les bons choix.",
         category: "certifications",
         publishedAt: "2026-02-15",
-        updatedAt: "2026-03-01",
+        updatedAt: "2026-12-02",
+        sources: [...rncpSources],
         readingTime: "9 min",
         metaTitle: "RNCP et VAE 2026 : Guide Pratique",
         metaDescription:
@@ -306,7 +323,7 @@ export const guides: Guide[] = [
             },
             {
                 question: "Un titre RNCP a-t-il la même valeur qu'un diplôme universitaire ?",
-                answer: "Juridiquement oui — un titre RNCP niveau 7 a la même reconnaissance officielle qu'un Master universitaire. En pratique, certains recruteurs font encore la distinction, mais la tendance est à l'égalité, surtout dans le numérique.",
+                answer: "Le niveau 7 du RNCP indique un niveau de qualification professionnelle. Le grade de master est un grade académique conféré par certains diplômes. Le seul classement d’un titre au niveau 7 ne lui confère pas ce grade.",
             },
             {
                 question: "Que se passe-t-il si une certification RNCP expire ?",
