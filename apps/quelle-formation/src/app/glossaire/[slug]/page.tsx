@@ -1,3 +1,4 @@
+import { SourceCitations } from "@/components/SourceCitations";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -134,6 +135,7 @@ export default async function GlossaireTermPage({ params }: PageProps) {
                                 <p key={i}>{paragraph}</p>
                             ))}
                         </div>
+                        {term.sources && <SourceCitations sources={term.sources} />}
                     </div>
                 </div>
             </section>

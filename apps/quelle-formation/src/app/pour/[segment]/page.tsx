@@ -1,3 +1,4 @@
+import { SourceCitations } from "@/components/SourceCitations";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -202,6 +203,7 @@ export default async function PersonaPage({ params }: PageProps) {
                                 <p className="text-sm text-muted-foreground">{tip}</p>
                             </div>
                         ))}
+                        {persona.sources && <SourceCitations sources={persona.sources} />}
                     </div>
                 </div>
             </section>

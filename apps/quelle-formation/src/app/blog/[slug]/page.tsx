@@ -1,3 +1,4 @@
+import { SourceCitations } from "@/components/SourceCitations";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -190,6 +191,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
                         {article.content.map((block, i) => (
                             <ContentRenderer key={i} block={block} />
                         ))}
+                        {article.sources && <SourceCitations sources={article.sources} />}
                     </div>
                 </div>
             </section>

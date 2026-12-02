@@ -1,5 +1,16 @@
+import type { Source } from "@/components/SourceCitations";
+import {
+    certificationCpfSource,
+    cpfHistorySources,
+    cpfSource,
+    franceTravailSource,
+    rncpSources,
+} from "./editorial-sources";
+
 export interface GlossaryTerm {
     slug: string;
+    updatedAt?: string;
+    sources?: Source[];
     term: string;
     acronym?: string;
     definition: string;
@@ -15,12 +26,14 @@ export interface GlossaryTerm {
 export const glossaryTerms: GlossaryTerm[] = [
     {
         slug: "cpf",
+        updatedAt: "2026-12-02",
+        sources: [cpfSource, ...cpfHistorySources, franceTravailSource],
         term: "CPF (Compte Personnel de Formation)",
         acronym: "CPF",
         definition:
             "Le Compte Personnel de Formation est un dispositif public qui permet à tout actif de cumuler des droits à la formation en euros, utilisables tout au long de sa carrière.",
         longDescription:
-            "Le CPF a remplacé le DIF (Droit Individuel à la Formation) en 2015. Depuis 2019, les droits sont comptabilisés en euros et non plus en heures. Chaque salarié à temps plein cumule 500 € par an, plafonnés à 5 000 € (800 €/an et 8 000 € pour les salariés peu qualifiés). Les droits sont rattachés à la personne, pas à l'employeur : ils suivent le salarié tout au long de sa carrière, même en cas de changement d'entreprise ou de perte d'emploi. Depuis 2023, une participation forfaitaire de 100 € est demandée pour chaque inscription (sauf demandeurs d'emploi). Le CPF est utilisable pour des formations certifiantes inscrites au RNCP ou au RS, des bilans de compétences, des VAE et la préparation au permis de conduire.",
+            "Le CPF a remplacé le DIF (Droit Individuel à la Formation) en 2015. Depuis 2019, les droits sont comptabilisés en euros et non plus en heures. Chaque salarié à temps plein cumule 500 € par an, plafonnés à 5 000 € (800 €/an et 8 000 € pour les salariés peu qualifiés). Les droits sont rattachés à la personne, pas à l'employeur : ils suivent le salarié tout au long de sa carrière, même en cas de changement d'entreprise ou de perte d'emploi. Instaurée le 2 mai 2024 à cent euros, la participation forfaitaire CPF est passée à 103,20 € le 1er janvier 2026, puis à 150 € le 2 avril 2026. Des exonérations s’appliquent, notamment pour les demandeurs d’emploi. Le CPF est utilisable pour des formations certifiantes inscrites au RNCP ou au RS, des bilans de compétences, des VAE et la préparation au permis de conduire.",
         category: "Financement",
         relatedTerms: ["opco", "rncp", "vae", "qualiopi"],
         relatedDomaines: ["developpeur-web", "data-analyst", "marketing-digital"],
@@ -34,7 +47,7 @@ export const glossaryTerms: GlossaryTerm[] = [
             },
             {
                 question: "Le CPF est-il cumulable avec d'autres financements ?",
-                answer: "Oui. Le CPF peut être complété par un abondement employeur, une aide France Travail (AIF) ou un financement OPCO. C'est même recommandé si votre solde ne couvre pas l'intégralité de la formation.",
+                answer: "Oui. Selon votre situation, votre employeur ou un autre financeur peut compléter vos droits. Si vous êtes demandeur d’emploi et que votre solde est insuffisant, vous pouvez solliciter un abondement France Travail sur Mon Compte Formation. France Travail répond sous 10 jours ouvrés.",
             },
         ],
     },
@@ -63,12 +76,14 @@ export const glossaryTerms: GlossaryTerm[] = [
     },
     {
         slug: "rncp",
+        updatedAt: "2026-12-02",
+        sources: [...rncpSources, certificationCpfSource],
         term: "RNCP (Répertoire National des Certifications Professionnelles)",
         acronym: "RNCP",
         definition:
             "Le RNCP est le registre officiel des diplômes et titres professionnels reconnus par l'État français, géré par France Compétences.",
         longDescription:
-            "Le RNCP recense les certifications professionnelles classées par niveau de qualification : niveau 3 (CAP), niveau 4 (Bac), niveau 5 (Bac+2), niveau 6 (Bac+3/4), niveau 7 (Bac+5) et niveau 8 (Doctorat). Chaque fiche RNCP détaille les compétences attestées, les modalités d'évaluation, les passerelles et les débouchés. L'inscription au RNCP est accordée par France Compétences pour une durée maximale de 5 ans, renouvelable. Un titre RNCP a la même valeur juridique qu'un diplôme universitaire de même niveau. Les formations RNCP sont éligibles au CPF. Ne pas confondre avec le RS (Répertoire Spécifique) qui recense les certifications de compétences spécifiques.",
+            "Le RNCP recense les certifications professionnelles classées par niveau de qualification, du niveau 3 au niveau 8. Chaque fiche détaille les compétences attestées, les modalités d’évaluation, le niveau et la date d’échéance de l’enregistrement. Le niveau 7 du RNCP indique un niveau de qualification professionnelle. Le grade de master est un grade académique conféré par certains diplômes. Le seul classement d’un titre au niveau 7 ne lui confère pas ce grade. Le Répertoire spécifique (RS) recense des certifications et des habilitations portant sur des compétences complémentaires.",
         category: "Certifications",
         relatedTerms: ["vae", "cpf", "qualiopi"],
         relatedDomaines: ["developpeur-web", "data-analyst", "cybersecurite"],
@@ -82,7 +97,7 @@ export const glossaryTerms: GlossaryTerm[] = [
             },
             {
                 question: "Un titre RNCP a-t-il la même valeur qu'un diplôme universitaire ?",
-                answer: "Juridiquement oui. Un titre RNCP niveau 7 équivaut à un Master. En pratique, les recruteurs tech valorisent de plus en plus les compétences et le portfolio, au-delà du type de diplôme.",
+                answer: "Le niveau 7 du RNCP indique un niveau de qualification professionnelle. Le grade de master est un grade académique conféré par certains diplômes. Le seul classement d’un titre au niveau 7 ne lui confère pas ce grade.",
             },
         ],
     },
@@ -136,11 +151,13 @@ export const glossaryTerms: GlossaryTerm[] = [
     },
     {
         slug: "bootcamp",
+        updatedAt: "2026-12-02",
+        sources: [...rncpSources, certificationCpfSource],
         term: "Bootcamp",
         definition:
             "Un bootcamp est une formation intensive et accélérée (8 à 16 semaines) qui vise à rendre opérationnel rapidement sur un métier du numérique.",
         longDescription:
-            "Le concept de bootcamp vient des États-Unis (General Assembly, Flatiron School) et s'est répandu en France avec Le Wagon (2013), Ironhack, Jedha et Wild Code School. La pédagogie est orientée projet : les apprenants construisent des applications concrètes dès la première semaine. L'intensité est élevée (8-10 heures par jour en temps plein) avec un encadrement serré. Les domaines les plus courants : développement web, data science, UX design et cybersécurité. Le prix moyen se situe entre 5 000 € et 9 000 €. La plupart des bootcamps sont éligibles au CPF et délivrent des titres RNCP. Les formats existent en présentiel et en distanciel.",
+            "Le concept de bootcamp vient des États-Unis (General Assembly, Flatiron School) et s'est répandu en France avec Le Wagon (2013), Ironhack, Jedha et Wild Code School. La pédagogie est orientée projet : les apprenants construisent des applications concrètes dès la première semaine. L'intensité est élevée (8-10 heures par jour en temps plein) avec un encadrement serré. Les domaines les plus courants : développement web, data science, UX design et cybersécurité. Le prix moyen se situe entre 5 000 € et 9 000 €. Si un bootcamp annonce une certification, vérifiez le code RNCP ou RS sur France compétences, la validité de l’enregistrement et l’habilitation du prestataire à préparer cette certification. Pour mobiliser vos droits CPF, vérifiez aussi que l’offre figure sur Mon Compte Formation. Les formats existent en présentiel et en distanciel.",
         category: "Formats",
         relatedTerms: ["e-learning", "blended-learning", "cpf"],
         relatedDomaines: ["developpeur-web", "data-analyst", "cybersecurite", "design-ux-ui"],
@@ -206,6 +223,8 @@ export const glossaryTerms: GlossaryTerm[] = [
     },
     {
         slug: "certification",
+        updatedAt: "2026-12-02",
+        sources: [...rncpSources],
         term: "Certification professionnelle",
         definition:
             "Une certification professionnelle atteste officiellement qu'une personne maîtrise les compétences nécessaires à l'exercice d'un métier ou d'une activité.",
@@ -219,7 +238,7 @@ export const glossaryTerms: GlossaryTerm[] = [
         faq: [
             {
                 question: "Quelle différence entre diplôme et certification ?",
-                answer: "En pratique, les deux termes se rapprochent. Un titre RNCP a la même valeur juridique qu'un diplôme universitaire de même niveau. La différence est principalement dans l'organisme qui le délivre (université vs organisme privé certifié).",
+                answer: "Un titre professionnel est une certification délivrée au nom de l’État par le ministère chargé de l’Emploi. Un diplôme universitaire relève de l’enseignement supérieur. Un même niveau de qualification au RNCP peut correspondre à des titres et diplômes différents. Le grade académique dépend du diplôme délivré.",
             },
             {
                 question: "Les certifications Google/AWS sont-elles reconnues ?",
