@@ -81,7 +81,7 @@ export default function HomePage() {
             <div className="inline-flex items-center gap-2 border border-border rounded-full px-4 py-1.5 text-sm bg-surface">
               <Award className="w-4 h-4 text-amber-500" />
               <span className="text-muted-foreground">
-                Comparateur indépendant — mis à jour en mars 2026
+                Comparateur de formations — mis à jour en mars 2026
               </span>
             </div>
 
@@ -97,7 +97,7 @@ export default function HomePage() {
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               Comparez <strong className="text-foreground">{organismes.length} organismes certifiés Qualiopi</strong>,
               20 domaines de formation et trouvez le meilleur financement CPF.
-              100 % indépendant, 100 % gratuit.
+              100 % gratuit.
             </p>
 
             {/* Search bar */}
@@ -130,7 +130,7 @@ export default function HomePage() {
               { value: "38,9M", label: "Titulaires CPF en France", icon: Users },
               { value: "20+", label: "Domaines de formation", icon: BookOpen },
               { value: organismes.length, label: "Organismes comparés", icon: Award },
-              { value: "100%", label: "Indépendant et gratuit", icon: Shield },
+              { value: "100%", label: "Gratuit et transparent", icon: Shield },
             ].map((stat) => (
               <div key={stat.label} className="glass-card p-5 text-center">
                 <stat.icon className="w-6 h-6 text-accent mx-auto mb-2" />

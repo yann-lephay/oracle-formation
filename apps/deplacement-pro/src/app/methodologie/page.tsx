@@ -101,11 +101,11 @@ export default function MethodologiePage() {
               Transparence
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              DeplacementPro.fr est financé par des liens d&apos;affiliation. Lorsqu&apos;un
-              visiteur souscrit à une solution via notre site, nous percevons une commission.
-              Ce modèle n&apos;influence jamais nos évaluations : les notes et classements sont
-              basés exclusivement sur nos critères objectifs. Tous les liens d&apos;affiliation
-              portent la mention <code className="font-mono text-xs bg-muted px-1 rounded">rel=&quot;nofollow&quot;</code>.
+              Des partenariats rémunérés financent certaines fiches et peuvent garantir une présence
+              dans le comparatif, y compris dans la sélection principale et le Top 5. Certains liens
+              sont des liens d&apos;affiliation et peuvent donner lieu à une commission ; ils portent
+              la mention <code className="font-mono text-xs bg-muted px-1 rounded">rel=&quot;nofollow&quot;</code>.
+              Nous gardons la responsabilité des évaluations, des verdicts et des limites signalées.
             </p>
           </div>
         </div>
