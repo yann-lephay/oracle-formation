@@ -185,8 +185,7 @@ export function Footer() {
             © {new Date().getFullYear()} DeplacementPro.fr — Tous droits réservés.
           </p>
           <p className="text-xs text-muted-foreground text-center md:text-right max-w-md">
-            Certains liens sont des liens d&apos;affiliation : ils peuvent rémunérer
-            DeplacementPro.fr sans modifier le prix payé par l&apos;utilisateur.
+            Partenariats rémunérés et liens d&apos;affiliation financent DeplacementPro.fr sans modifier le prix payé par l&apos;utilisateur.
           </p>
         </div>
       </div>

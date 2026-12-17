@@ -201,8 +201,7 @@ export function Footer() {
                         © {new Date().getFullYear()} QuelleFormation.fr — Tous droits réservés.
                     </p>
                     <p className="text-xs text-primary-foreground/60 text-center md:text-right max-w-md">
-                        QuelleFormation.fr est un comparateur indépendant. Certains liens sont des liens
-                        d&apos;affiliation qui nous permettent de financer le site sans surcoût pour vous.
+                        Partenariats rémunérés et liens d&apos;affiliation financent le site sans surcoût pour vous.
                     </p>
                 </div>
             </div>

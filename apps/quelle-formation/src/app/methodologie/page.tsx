@@ -99,8 +99,8 @@ export default function MethodologiePage() {
             </h1>
             <p className="mt-4 text-lg text-muted-foreground leading-relaxed max-w-2xl">
               QuelleFormation.fr évalue chaque organisme de formation selon des critères
-              objectifs et vérifiables. Aucun organisme ne peut payer pour améliorer son
-              classement.
+              objectifs et vérifiables, avec une séparation claire entre partenariats
+              commerciaux et responsabilité éditoriale.
             </p>
           </div>
         </div>
@@ -116,8 +116,8 @@ export default function MethodologiePage() {
             <div className="grid gap-4 sm:grid-cols-3">
               {[
                 {
-                  title: "Indépendance",
-                  text: "Nos classements ne sont pas influencés par les partenariats d'affiliation. Un organisme partenaire est évalué exactement comme les autres.",
+                  title: "Partenariats et indépendance",
+                  text: "Des partenariats rémunérés financent certaines fiches et peuvent garantir une présence dans le comparatif, y compris dans la sélection principale et le Top 5. Les liens affiliés peuvent donner lieu à une commission. Nous gardons la responsabilité des évaluations, des verdicts et des limites signalées.",
                 },
                 {
                   title: "Objectivité",

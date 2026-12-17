@@ -53,10 +53,12 @@ export default function MentionsLegalesPage() {
           <div>
             <h2 className="text-xl font-bold font-heading text-foreground mb-3">Liens d&apos;affiliation</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              DeplacementPro.fr contient des liens d&apos;affiliation vers des solutions
-              tierces. Lorsqu&apos;un visiteur souscrit à un service via ces liens, nous
-              percevons une commission. Ce modèle de rémunération n&apos;influence pas nos
-              évaluations ni nos classements, qui restent fondés sur des critères objectifs.
+              Des partenariats rémunérés financent certaines fiches et peuvent garantir
+              une présence dans le comparatif, y compris dans la sélection principale et
+              le Top 5. DeplacementPro.fr contient également des liens d&apos;affiliation
+              susceptibles de générer une commission, sans surcoût pour l&apos;utilisateur.
+              Nous gardons la responsabilité des évaluations, des verdicts et des limites
+              signalées.
             </p>
           </div>
 

@@ -120,12 +120,12 @@ export default function MentionsLegalesPage() {
                 6. Liens d&apos;affiliation
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                QuelleFormation.fr est un comparateur indépendant. Certains liens présents
-                sur le site sont des liens d&apos;affiliation : lorsque vous cliquez sur ces
-                liens et effectuez un achat ou une inscription, nous pouvons percevoir une
-                commission de la part de l&apos;organisme partenaire, sans aucun surcoût pour
-                vous. Ces partenariats n&apos;influencent pas nos classements ni nos avis, qui
-                reposent sur une méthodologie transparente.
+                Des partenariats rémunérés financent certaines fiches et peuvent garantir
+                une présence dans le comparatif, y compris dans la sélection principale et
+                le Top 5. Certains liens présents sur le site sont des liens d&apos;affiliation
+                susceptibles de générer une commission, sans aucun surcoût pour vous.
+                Nous gardons la responsabilité des évaluations, des verdicts et des limites
+                signalées.
               </p>
             </div>
 
