@@ -380,7 +380,7 @@ export const blogArticles: BlogArticle[] = [
             },
             {
                 question: "Puis-je utiliser mon CPF pour payer un bootcamp intensif en présentiel ?",
-                answer: "Oui, si la formation est certifiante (organisme Qualiopi et certification inscrite au RNCP ou au RS) et disponible sur Mon Compte Formation. Depuis le 2 avril 2026, une participation forfaitaire obligatoire de 150 € s'applique toutefois, sauf exonération (demandeurs d'emploi, abondement employeur, etc.). De plus, un bootcamp technique coûtant en moyenne 5 000 à 9 000 €, le solde CPF seul ne suffit généralement pas : il faut compléter par un abondement France Travail, OPCO ou un reste à charge personnel.",
+                answer: "Oui, si la formation est certifiante (organisme Qualiopi et certification inscrite au RNCP ou au RS) et disponible sur Mon Compte Formation. Depuis le 2 avril 2026, une participation forfaitaire obligatoire de 150 € s'applique toutefois, sauf exonération (demandeurs d'emploi, abondement employeur, etc.). De plus, les droits CPF mobilisables sont plafonnés à 1 500 € pour une certification inscrite au Répertoire spécifique (RS), hors CléA. Lorsque le prix du bootcamp dépasse votre solde ou ce plafond, il faut compléter par un abondement France Travail, un cofinancement employeur/OPCO ou un reste à charge personnel.",
             },
             {
                 question: "Quel est le taux de réussite moyen d'une formation 100 % en ligne ?",

@@ -76,7 +76,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     },
     {
         slug: "rncp",
-        updatedAt: "2026-12-18",
+        updatedAt: "2026-12-02",
         sources: [...rncpSources, certificationCpfSource],
         term: "RNCP (Répertoire National des Certifications Professionnelles)",
         acronym: "RNCP",
@@ -151,7 +151,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     },
     {
         slug: "bootcamp",
-        updatedAt: "2026-12-18",
+        updatedAt: "2026-12-02",
         sources: [...rncpSources, certificationCpfSource],
         term: "Bootcamp",
         definition:
@@ -163,7 +163,7 @@ export const glossaryTerms: GlossaryTerm[] = [
         relatedDomaines: ["developpeur-web", "data-analyst", "cybersecurite", "design-ux-ui"],
         metaTitle: "Bootcamp 2026 : Définition, Durée (8-16 sem.) & Prix",
         metaDescription:
-            "Qu'est-ce qu'un bootcamp ? Formation intensive de 8 à 16 semaines (5 000 à 9 000 €) : vérifications RNCP/RS, éligibilité CPF et débouchés tech en 2026.",
+            "Qu'est-ce qu'un bootcamp ? Formation intensive de 8 à 16 semaines (5 000 à 9 000 € à titre indicatif) : vérifications RNCP/RS, CPF et débouchés tech en 2026.",
         faq: [
             {
                 question: "Un bootcamp est-il reconnu par les employeurs ?",
