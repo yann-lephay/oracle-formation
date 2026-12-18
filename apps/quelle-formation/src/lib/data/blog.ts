@@ -311,7 +311,7 @@ export const blogArticles: BlogArticle[] = [
         excerpt:
             "Le format dicte votre taux de réussite. Comparez les coûts réels, l'engagement exigé et la perception des recruteurs avant de mobiliser vos droits CPF.",
         publishedAt: "2023-11-15",
-        updatedAt: "2026-12-02",
+        updatedAt: "2026-12-18",
         sources: [cpfSource, ptpSource, franceTravailSource],
         author: "QuelleFormation",
         readingTime: "20 min",
@@ -323,7 +323,7 @@ export const blogArticles: BlogArticle[] = [
             { type: "paragraph", text: "Le e-learning asynchrone exige une autodiscipline de fer, entraînant un taux d'abandon qui dépasse fréquemment les 60 % la première année. Vous êtes seul face à votre écran, sans pression sociale pour vous forcer à avancer." },
             { type: "paragraph", text: "Concrètement, l'achat d'une formation à distance vous donne accès à une plateforme numérique fermée. Vous regardez des capsules vidéo préenregistrées, vous lisez de longs fichiers PDF, vous validez vos acquis via des QCM automatisés. Chez des acteurs historiques comme OpenClassrooms, le modèle pédagogique est sauvé in extremis par l'ajout obligatoire d'un mentorat hebdomadaire en visioconférence. Ce rendez-vous formel de 45 minutes agit comme un filet de sécurité psychologique indispensable. Sans cet échange humain régulier, la procrastination gagne toujours la bataille. Vous commencez très fort la première semaine avec 15 heures de connexion frénétique, puis la fatigue accumulée du soir après votre emploi salarié prend le dessus. Au bout de trois mois d'efforts sporadiques, votre avancement stagne pitoyablement à 12 %. C'est le piège classique et ravageur des formations financées par le CPF sur un coup de tête : l'engagement financier totalement indolore réduit drastiquement l'engagement moral de l'apprenant." },
             { type: "list", items: [
-                "Avantage financier direct : un coût moyen oscillant entre 2 000 et 3 500 €, intégralement finançable par votre solde CPF sans le moindre reste à charge.",
+                "Avantage financier direct : un coût moyen oscillant entre 2 000 et 3 500 €, souvent finançable en grande partie par votre solde CPF (hors participation forfaitaire obligatoire de 150 € depuis le 2 avril 2026, sauf exonération).",
                 "Flexibilité temporelle totale : vous étudiez les bases de données à 23h le mardi ou le marketing digital à 6h le dimanche matin, un atout majeur pour les salariés à temps plein.",
                 "Risque d'isolement majeur : l'absence d'un réseau d'anciens élèves tangible et le manque d'effervescence de groupe rendent la survenue du moindre blocage technique extrêmement démotivante.",
             ] },
@@ -380,7 +380,7 @@ export const blogArticles: BlogArticle[] = [
             },
             {
                 question: "Puis-je utiliser mon CPF pour payer un bootcamp intensif en présentiel ?",
-                answer: "Le CPF finance 100 % des frais pédagogiques si la formation est certifiante (possédant Qualiopi et inscrite au RNCP) et si votre solde disponible couvre le prix total facturé. Cependant, un bootcamp technique coûtant en moyenne 6 500 €, un solde CPF classique plafonné autour de 2 000 € sera largement insuffisant. Vous devrez obligatoirement payer le reste à charge de votre poche ou monter un dossier d'abondement complexe auprès de votre conseiller France Travail.",
+                answer: "Oui, si la formation est certifiante (organisme Qualiopi et certification inscrite au RNCP ou au RS) et disponible sur Mon Compte Formation. Depuis le 2 avril 2026, une participation forfaitaire obligatoire de 150 € s'applique toutefois, sauf exonération (demandeurs d'emploi, abondement employeur, etc.). De plus, les droits CPF mobilisables sont plafonnés à 1 500 € pour une certification inscrite au Répertoire spécifique (RS), hors CléA. Lorsque le prix du bootcamp dépasse votre solde ou ce plafond, il faut compléter par un abondement France Travail, un cofinancement employeur/OPCO ou un reste à charge personnel.",
             },
             {
                 question: "Quel est le taux de réussite moyen d'une formation 100 % en ligne ?",

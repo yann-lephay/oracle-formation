@@ -87,9 +87,9 @@ export const glossaryTerms: GlossaryTerm[] = [
         category: "Certifications",
         relatedTerms: ["vae", "cpf", "qualiopi"],
         relatedDomaines: ["developpeur-web", "data-analyst", "cybersecurite"],
-        metaTitle: "RNCP — Définition, Niveaux et Vérification 2026",
+        metaTitle: "RNCP 2026 : Définition, Niveaux 3 à 8 & Différence RS",
         metaDescription:
-            "Qu'est-ce que le RNCP ? Définition, niveaux de qualification, différence avec le RS. Comment vérifier qu'un diplôme est inscrit au RNCP.",
+            "Qu'est-ce que le RNCP ? Registre officiel France Compétences (niveaux 3 à 8), différence avec le RS et le grade master, et vérification gratuite d'un titre.",
         faq: [
             {
                 question: "Comment vérifier qu'un titre est inscrit au RNCP ?",
@@ -161,9 +161,9 @@ export const glossaryTerms: GlossaryTerm[] = [
         category: "Formats",
         relatedTerms: ["e-learning", "blended-learning", "cpf"],
         relatedDomaines: ["developpeur-web", "data-analyst", "cybersecurite", "design-ux-ui"],
-        metaTitle: "Bootcamp — Définition, Prix et Avantages 2026",
+        metaTitle: "Bootcamp 2026 : Définition, Durée (8-16 sem.) & Prix",
         metaDescription:
-            "Qu'est-ce qu'un bootcamp ? Définition, durée, prix, avantages et inconvénients. Comparatif des meilleurs bootcamps en France en 2026.",
+            "Qu'est-ce qu'un bootcamp ? Formation intensive de 8 à 16 semaines (5 000 à 9 000 € à titre indicatif) : vérifications RNCP/RS, CPF et débouchés tech en 2026.",
         faq: [
             {
                 question: "Un bootcamp est-il reconnu par les employeurs ?",
