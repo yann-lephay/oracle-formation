@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { organismes, getOrganismeBySlug } from "@/lib/data/organismes";
 import { domaines } from "@/lib/data/domaines";
+import { qualiopiSources } from "@/lib/data/editorial-sources";
 import { generateFAQSchema, generateBreadcrumbSchema, generateOrganismeSchema, getArticleSchema, BUILD_DATE_FR } from "@/lib/structured-data";
 import { seoConfig } from "@/lib/seo-config";
 import { fitSeoDescription, fitSeoTitle } from "@/lib/metadata";
@@ -373,7 +374,7 @@ export default async function OrganismePage({ params }: PageProps) {
                     sources={org.sources ?? [
                         { label: "France Compétences — RNCP", url: "https://www.francecompetences.fr", date: "2026" },
                         { label: "Mon Compte Formation", url: "https://www.moncompteformation.gouv.fr", date: "2026" },
-                        { label: "Certification Qualiopi — Ministère du Travail", url: "https://travail-emploi.gouv.fr/formation-professionnelle/acteurs-cadre-et-qualite-de-la-formation-professionnelle/article/qualiopi-marque-de-certification-qualite-des-prestataires-de-formation", date: "nov. 2026" },
+                        qualiopiSources[1],
                     ]}
                 />
             </div>
