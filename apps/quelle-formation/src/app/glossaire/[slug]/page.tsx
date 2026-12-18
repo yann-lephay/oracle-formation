@@ -191,6 +191,32 @@ export default async function GlossaireTermPage({ params }: PageProps) {
                 </div>
             </section>
 
+            {/* Maillage vers le comparateur et les guides */}
+            <section className="section-padding pt-0">
+                <div className="container-narrow mx-auto px-4">
+                    <div className="glass-card p-6 max-w-3xl">
+                        <h2 className="text-lg font-bold text-foreground mb-2">
+                            Passer à la comparaison
+                        </h2>
+                        <p className="text-sm text-muted-foreground mb-4">
+                            Comparez les organismes certifiés Qualiopi, leurs formats et leurs financements avant de mobiliser votre CPF.
+                        </p>
+                        <div className="flex flex-wrap gap-3 text-sm">
+                            <Link href="/organismes" className="btn-primary text-sm">
+                                Comparer les organismes
+                                <ArrowRight className="w-4 h-4" />
+                            </Link>
+                            <Link href="/guide/certification-qualiopi" className="btn-secondary text-sm">
+                                Guide Qualiopi
+                            </Link>
+                            <Link href="/guide/reconversion-professionnelle" className="btn-secondary text-sm">
+                                Guide reconversion
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             {/* Related terms */}
             {relatedTerms.length > 0 && (
                 <section className="section-padding bg-surface">

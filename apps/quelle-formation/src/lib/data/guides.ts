@@ -104,12 +104,12 @@ export const guides: Guide[] = [
             "La certification Qualiopi est obligatoire pour les organismes de formation depuis 2022. Que garantit-elle ? Comment la vérifier ? Ce guide vous explique tout.",
         category: "certifications",
         publishedAt: "2026-01-20",
-        updatedAt: "2026-12-02",
+        updatedAt: "2026-12-18",
         sources: [...qualiopiSources],
         readingTime: "7 min",
-        metaTitle: "Certification Qualiopi 2026 : Guide",
+        metaTitle: "Qualiopi 2026 : 7 critères & RNQ V10",
         metaDescription:
-            "Qu'est-ce que la certification Qualiopi ? Pourquoi est-elle importante pour choisir sa formation ? Guide complet : critères, vérification, garanties.",
+            "Qualiopi obligatoire pour le CPF et les OPCO : 7 critères du RNQ V10 (nov. 2026), vérification sur data.gouv.fr, différence avec le RNCP et garanties réelles.",
         relatedDomaines: ["developpeur-web", "data-analyst", "cybersecurite"],
         sections: [
             {
@@ -161,12 +161,12 @@ export const guides: Guide[] = [
             "Vous envisagez une reconversion ? Ce guide détaille les étapes clés : bilan de compétences, choix de formation, financement et insertion professionnelle.",
         category: "orientation",
         publishedAt: "2026-02-01",
-        updatedAt: "2026-12-02",
+        updatedAt: "2026-12-18",
         sources: [bilanSource, ptpSource, franceTravailSource],
         readingTime: "12 min",
-        metaTitle: "Reconversion Professionnelle 2026 : Guide",
+        metaTitle: "Reconversion 2026 : Bilan, PTP & CPF",
         metaDescription:
-            "Comment réussir sa reconversion professionnelle en 2026 ? Bilan de compétences, choix de formation, financement CPF, insertion. Guide complet étape par étape.",
+            "Réussir sa reconversion en 2026 : bilan de compétences (CPF 1 600 € max), PTP, abondement France Travail (10 j ouvrés) et choix de formation certifiante.",
         relatedDomaines: ["developpeur-web", "data-analyst", "design-ux-ui", "marketing-digital"],
         sections: [
             {

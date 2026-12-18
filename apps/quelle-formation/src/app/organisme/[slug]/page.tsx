@@ -188,28 +188,47 @@ export default async function OrganismePage({ params }: PageProps) {
 
                         {/* CTA */}
                         <div className="flex flex-wrap gap-3 mt-6">
-                            <OrganismeOutboundLink
-                                    href={org.affiliateUrl ?? org.trackingUrl ?? org.website}
-                                    isAffiliate={Boolean(org.affiliateUrl)}
-                                    organismeSlug={org.slug}
-                                    pageType="organisme"
-                                    pageSlug={org.slug}
-                                    position="hero"
-                                    className="btn-primary text-sm"
-                                >
-                                    Visiter {org.name}
-                                    <ExternalLink className="w-4 h-4" />
-                            </OrganismeOutboundLink>
-                            <Link
-                                href="#comparer"
-                                className="btn-secondary text-sm"
-                            >
-                                Comparer les organismes
-                            </Link>
-                            {org.affiliateUrl && (
-                                <p className="w-full text-xs text-muted-foreground">
-                                    Lien affilié : nous pouvons percevoir une commission, sans coût supplémentaire pour vous.
-                                </p>
+                            {(org.affiliateUrl || org.trackingUrl) ? (
+                                <>
+                                    <OrganismeOutboundLink
+                                        href={org.affiliateUrl ?? org.trackingUrl!}
+                                        isAffiliate={Boolean(org.affiliateUrl)}
+                                        organismeSlug={org.slug}
+                                        pageType="organisme"
+                                        pageSlug={org.slug}
+                                        position="hero"
+                                        className="btn-primary text-sm"
+                                    >
+                                        Visiter {org.name}
+                                        <ExternalLink className="w-4 h-4" />
+                                    </OrganismeOutboundLink>
+                                    <Link
+                                        href="#comparer"
+                                        className="btn-secondary text-sm"
+                                    >
+                                        Comparer les organismes
+                                    </Link>
+                                    {org.affiliateUrl && (
+                                        <p className="w-full text-xs text-muted-foreground">
+                                            Lien affilié : nous pouvons percevoir une commission, sans coût supplémentaire pour vous.
+                                        </p>
+                                    )}
+                                </>
+                            ) : (
+                                <>
+                                    <Link
+                                        href="#comparer"
+                                        className="btn-primary text-sm"
+                                    >
+                                        Comparer les organismes
+                                    </Link>
+                                    <Link
+                                        href="/formations"
+                                        className="btn-secondary text-sm"
+                                    >
+                                        Voir toutes les formations
+                                    </Link>
+                                </>
                             )}
                         </div>
                     </div>
@@ -354,7 +373,7 @@ export default async function OrganismePage({ params }: PageProps) {
                     sources={org.sources ?? [
                         { label: "France Compétences — RNCP", url: "https://www.francecompetences.fr", date: "2026" },
                         { label: "Mon Compte Formation", url: "https://www.moncompteformation.gouv.fr", date: "2026" },
-                        { label: "Certification Qualiopi — Ministère du Travail", url: "https://travail-emploi.gouv.fr/formation-professionnelle/acteurs-cadre-et-qualite-de-la-formation-professionnelle/article/qualiopi-marque-de-certification-qualite-des-prestataires-de-formation", date: "2025" },
+                        { label: "Certification Qualiopi — Ministère du Travail", url: "https://travail-emploi.gouv.fr/formation-professionnelle/acteurs-cadre-et-qualite-de-la-formation-professionnelle/article/qualiopi-marque-de-certification-qualite-des-prestataires-de-formation", date: "nov. 2026" },
                     ]}
                 />
             </div>
@@ -369,22 +388,26 @@ export default async function OrganismePage({ params }: PageProps) {
                         <p className="text-accent-foreground/60 mb-4">
                             Comparez avec d&apos;autres organismes avant de faire votre choix.
                         </p>
-                        <OrganismeOutboundLink
-                                href={org.affiliateUrl ?? org.trackingUrl ?? org.website}
-                                isAffiliate={Boolean(org.affiliateUrl)}
-                                organismeSlug={org.slug}
-                                pageType="organisme"
-                                pageSlug={org.slug}
-                                position="bottom"
-                                className="inline-flex items-center gap-2 px-5 py-2.5 bg-surface text-foreground font-medium text-sm rounded transition-colors hover:bg-muted"
-                            >
-                                Visiter {org.name}
-                                <ExternalLink className="w-4 h-4" />
-                        </OrganismeOutboundLink>
-                        {org.affiliateUrl && (
-                            <p className="mt-2 text-xs text-accent-foreground/90">
-                                Lien affilié : nous pouvons percevoir une commission, sans coût supplémentaire pour vous.
-                            </p>
+                        {(org.affiliateUrl || org.trackingUrl) && (
+                            <>
+                                <OrganismeOutboundLink
+                                    href={org.affiliateUrl ?? org.trackingUrl!}
+                                    isAffiliate={Boolean(org.affiliateUrl)}
+                                    organismeSlug={org.slug}
+                                    pageType="organisme"
+                                    pageSlug={org.slug}
+                                    position="bottom"
+                                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-surface text-foreground font-medium text-sm rounded transition-colors hover:bg-muted"
+                                >
+                                    Visiter {org.name}
+                                    <ExternalLink className="w-4 h-4" />
+                                </OrganismeOutboundLink>
+                                {org.affiliateUrl && (
+                                    <p className="mt-2 text-xs text-accent-foreground/90">
+                                        Lien affilié : nous pouvons percevoir une commission, sans coût supplémentaire pour vous.
+                                    </p>
+                                )}
+                            </>
                         )}
                     </div>
                     <ComparisonCta />

@@ -211,7 +211,7 @@ export const domaines: Domaine[] = [
     },
     metaTitle: "Formation Anglais Pro 2026 : Prix & CPF",
     metaDescription:
-      "Comparez les formations anglais professionnel en 2026. TOEIC, anglais des affaires. Prix, avis et CPF. Wall Street English, EF, Babbel…",
+      "Comparez les formations d'anglais professionnel en 2026 (CPF, OPCO, Qualiopi) : TOEIC, LILATE, English 360, formats à distance et organismes comme Anglify.",
   },
   {
     slug: "creation-entreprise",
