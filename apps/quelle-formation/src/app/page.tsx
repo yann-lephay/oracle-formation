@@ -199,6 +199,10 @@ export default function HomePage() {
             <p className="text-muted-foreground max-w-2xl mx-auto">
               Tous certifiés Qualiopi. Avis, prix, programmes et éligibilité CPF comparés.
             </p>
+            <p className="mt-3 text-sm text-muted-foreground max-w-2xl mx-auto">
+              Notre sélection repose sur la pertinence des organismes. Des partenariats commerciaux peuvent garantir une présence dans cette sélection. La rédaction en fixe l’ordre.{" "}
+              <Link href="/methodologie" className="underline">Notre méthode</Link>
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -1,3 +1,4 @@
+import { ArticleDisclosure } from "@/components/ArticleDisclosure";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -101,6 +102,7 @@ export default async function BlogPostPage({
                 <p className="text-muted-foreground leading-relaxed">{section.content}</p>
               </div>
             ))}
+            <ArticleDisclosure />
           </div>
         </div>
       </section>

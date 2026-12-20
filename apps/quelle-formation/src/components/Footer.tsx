@@ -200,9 +200,6 @@ export function Footer() {
                     <p className="text-xs text-primary-foreground/60">
                         © {new Date().getFullYear()} QuelleFormation.fr — Tous droits réservés.
                     </p>
-                    <p className="text-xs text-primary-foreground/60 text-center md:text-right max-w-md">
-                        Partenariats rémunérés et liens d&apos;affiliation financent le site sans surcoût pour vous.
-                    </p>
                 </div>
             </div>
         </footer>

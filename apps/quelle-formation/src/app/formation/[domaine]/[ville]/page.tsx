@@ -1,3 +1,4 @@
+import { ArticleDisclosure } from "@/components/ArticleDisclosure";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -441,6 +442,9 @@ export default async function FormationVillePage({ params }: PageProps) {
                     </div>
                 </div>
             </section>}
+            <div className="container-narrow mx-auto px-4 pb-8">
+              <ArticleDisclosure />
+            </div>
         </>
     );
 }

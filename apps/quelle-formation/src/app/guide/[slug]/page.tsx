@@ -1,3 +1,4 @@
+import { ArticleDisclosure } from "@/components/ArticleDisclosure";
 import { SourceCitations } from "@/components/SourceCitations";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -137,6 +138,7 @@ export default async function GuidePage({ params }: PageProps) {
                             </div>
                         ))}
                         {guide.sources && <SourceCitations sources={guide.sources} />}
+                        <ArticleDisclosure />
                     </div>
                 </div>
             </section>

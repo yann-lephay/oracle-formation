@@ -1,3 +1,4 @@
+import { ArticleDisclosure } from "@/components/ArticleDisclosure";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -229,6 +230,9 @@ export default async function GlossaireTermPage({
           </div>
         </section>
       )}
+      <div className="max-w-3xl mx-auto px-4 pb-8">
+        <ArticleDisclosure />
+      </div>
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { ArticleDisclosure } from "@/components/ArticleDisclosure";
 import { SourceCitations } from "@/components/SourceCitations";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -432,6 +433,9 @@ export default async function FormationDomainePage({ params }: PageProps) {
                     </div>
                 </div>
             </section>
+            <div className="container-narrow mx-auto px-4 pb-8">
+              <ArticleDisclosure />
+            </div>
         </>
     );
 }
