@@ -1,3 +1,4 @@
+import { ArticleDisclosure } from "@/components/ArticleDisclosure";
 import { SourceCitations } from "@/components/SourceCitations";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -192,6 +193,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
                             <ContentRenderer key={i} block={block} />
                         ))}
                         {article.sources && <SourceCitations sources={article.sources} />}
+                        <ArticleDisclosure />
                     </div>
                 </div>
             </section>

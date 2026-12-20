@@ -1,3 +1,4 @@
+import { ArticleDisclosure } from "@/components/ArticleDisclosure";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -377,6 +378,7 @@ export default async function OrganismePage({ params }: PageProps) {
                         qualiopiSources[1],
                     ]}
                 />
+                <ArticleDisclosure />
             </div>
 
             {/* Aide à la comparaison */}

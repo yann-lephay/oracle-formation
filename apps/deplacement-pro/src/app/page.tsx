@@ -256,6 +256,10 @@ export default function HomePage() {
             <p className="text-muted-foreground max-w-2xl mx-auto">
               Notre parti pris privilégie d&apos;abord les solutions qui couvrent le parcours le plus large, puis les spécialistes. Cet ordre général change si votre problème prioritaire est seulement la carte, l&apos;achat ou la note de frais.
             </p>
+            <p className="mt-3 text-sm text-muted-foreground max-w-2xl mx-auto">
+              Notre sélection repose sur la pertinence des solutions. Des partenariats commerciaux peuvent garantir une présence dans cette sélection. La rédaction en fixe l’ordre.{" "}
+              <Link href="/methodologie" className="underline">Notre méthode</Link>
+            </p>
           </div>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {editorialSolutions.map((sol, index) => (

@@ -1,3 +1,4 @@
+import { ArticleDisclosure } from "@/components/ArticleDisclosure";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -356,7 +357,9 @@ export default async function PersonaPage({
           </div>
         </div>
       </section>
-
+      <div className="max-w-3xl mx-auto px-4 pb-8">
+        <ArticleDisclosure />
+      </div>
     </>
   );
 }

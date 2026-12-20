@@ -1,3 +1,4 @@
+import { ArticleDisclosure } from "@/components/ArticleDisclosure";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -290,6 +291,9 @@ export default async function MetierPage({ params }: PageProps) {
                     <ComparisonCta />
                 </div>
             </section>
+            <div className="container-narrow mx-auto px-4 pb-8">
+              <ArticleDisclosure />
+            </div>
         </>
     );
 }

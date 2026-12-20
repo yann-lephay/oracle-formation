@@ -1,3 +1,4 @@
+import { ArticleDisclosure } from "@/components/ArticleDisclosure";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -271,6 +272,7 @@ export default async function SolutionPage({
         <SourceCitations sources={sol.sources ?? [
           { label: `${sol.name} — site officiel`, url: sol.website, date: "30 août 2026" },
         ]} />
+        <ArticleDisclosure />
       </div>
 
       {/* Related comparisons */}
