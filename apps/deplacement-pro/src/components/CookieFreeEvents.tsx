@@ -17,7 +17,7 @@ function safeLabel(value: string | undefined, fallback = "") {
 function send(event: EventType, target = "", placement = "", relationship: Relationship = "") {
   void fetch(endpoint, {
     method: "POST",
-    mode: "no-cors",
+    mode: "cors",
     credentials: "omit",
     referrerPolicy: "no-referrer",
     keepalive: true,
