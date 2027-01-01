@@ -14,18 +14,10 @@ export const seoConfig = {
     language: "fr",
     twitterHandle: "@quelleformation",
     ogImage: "/og-image.png",
-    logo: "/logo.png",
+    logo: "/quelleformation-logo.png",
     currentYear,
     theme: {
         accentColor: "#006C71",
         primaryColor: "#FF7E6B",
     },
 };
-
-export function buildTitle(title: string): string {
-    return `${title} | ${seoConfig.siteName}`;
-}
-
-export function buildCanonical(path: string): string {
-    return `${seoConfig.siteUrl}${path}`;
-}

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const qfBaseUrl = process.env.QF_BASE_URL ?? "http://127.0.0.1:3120";
 const dpBaseUrl = process.env.DP_BASE_URL ?? "http://127.0.0.1:3121";
-const cockpitOrigin = "https://cockpit-gamma-ten.vercel.app";
+const cockpitOrigin = "https://cockpit.diciavous.fr";
 const builtMode = process.argv.includes("--built");
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 
@@ -76,7 +76,7 @@ const [qfSitemapXml, dpSitemapXml] = await Promise.all([
 const qfLocations = sitemapLocations(qfSitemapXml);
 const dpLocations = sitemapLocations(dpSitemapXml);
 
-assert.equal(qfLocations.length, 248, "QuelleFormation sitemap must contain 248 URLs");
+assert.equal(qfLocations.length, 249, "QuelleFormation sitemap must contain 249 URLs");
 assert.equal(dpLocations.length, 137, "DeplacementPro sitemap must contain 137 canonical owners");
 assert.ok(dpLocations.includes("https://deplacement-pro.fr/guides/politique-voyage-modele"));
 assert.ok(!dpLocations.includes("https://deplacement-pro.fr/blog/politique-voyage-entreprise-modele"));
@@ -120,8 +120,15 @@ for (const route of noindexRoutes) {
     html,
     new RegExp(`<link rel="canonical" href="https://quelleformationpro\\.fr${path}"\\/>`)
   );
-  assert.match(html, /Aucune offre référencée/);
-  assert.match(html, /Continuer sans fausse liste locale/);
+  const hasRemoteOffer = route.startsWith("langues-anglais/");
+  if (hasRemoteOffer) {
+    assert.match(html, /À distance uniquement/);
+    assert.match(html, /href="\/organisme\/anglify"/);
+    assert.doesNotMatch(html, /Aucune offre référencée|ne référençons actuellement aucun organisme|Continuer sans fausse liste locale/);
+  } else {
+    assert.match(html, /Aucune offre référencée/);
+    assert.match(html, /Continuer sans fausse liste locale/);
+  }
   assert.doesNotMatch(html, /<meta[^>]+name=["']keywords["']/i);
   if (route.startsWith("excel-bureautique/")) {
     assert.match(html, /Aucun organisme proposant une formation Excel et bureautique/);
@@ -129,7 +136,7 @@ for (const route of noindexRoutes) {
     assert.ok(elementText(html, "h1").startsWith("Formation Excel et bureautique à "));
   }
   if (route.startsWith("langues-anglais/")) {
-    assert.match(html, /Aucun organisme proposant une formation d&#x27;anglais professionnel/);
+    assert.match(html, /Aucun campus référencé à [^<"]+ pour une formation d&#x27;anglais professionnel, mais un organisme accessible à distance/);
     assert.match(html, /<title>Formation d&#x27;anglais professionnel à [^<]+ \| QuelleFormation\.fr<\/title>/);
     assert.ok(elementText(html, "h1").startsWith("Formation d'anglais professionnel à "));
   }

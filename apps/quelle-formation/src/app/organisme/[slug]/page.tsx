@@ -17,7 +17,7 @@ import {
 import { organismes, getOrganismeBySlug } from "@/lib/data/organismes";
 import { domaines } from "@/lib/data/domaines";
 import { qualiopiSources } from "@/lib/data/editorial-sources";
-import { generateFAQSchema, generateBreadcrumbSchema, generateOrganismeSchema, getArticleSchema, BUILD_DATE_FR } from "@/lib/structured-data";
+import { generateFAQSchema, generateBreadcrumbSchema, generateOrganismeSchema, getArticleSchema, CONTENT_UPDATED_AT_FR } from "@/lib/structured-data";
 import { seoConfig } from "@/lib/seo-config";
 import { fitSeoDescription, fitSeoTitle } from "@/lib/metadata";
 import { ComparisonCta } from "@/components/ComparisonCta";
@@ -195,6 +195,7 @@ export default async function OrganismePage({ params }: PageProps) {
                                     <OrganismeOutboundLink
                                         href={org.affiliateUrl ?? org.trackingUrl!}
                                         isAffiliate={Boolean(org.affiliateUrl)}
+                                        isPartner={org.commercialPartner}
                                         organismeSlug={org.slug}
                                         pageType="organisme"
                                         pageSlug={org.slug}
@@ -369,7 +370,7 @@ export default async function OrganismePage({ params }: PageProps) {
             {/* SourceCitations */}
             <div className="container-narrow mx-auto px-4">
                 <p className="text-xs text-muted-foreground mt-8 mb-2">
-                    Dernière mise à jour : {BUILD_DATE_FR}
+                    Dernière mise à jour : {CONTENT_UPDATED_AT_FR}
                 </p>
                 <SourceCitations
                     sources={org.sources ?? [
@@ -396,6 +397,7 @@ export default async function OrganismePage({ params }: PageProps) {
                                 <OrganismeOutboundLink
                                     href={org.affiliateUrl ?? org.trackingUrl!}
                                     isAffiliate={Boolean(org.affiliateUrl)}
+                                    isPartner={org.commercialPartner}
                                     organismeSlug={org.slug}
                                     pageType="organisme"
                                     pageSlug={org.slug}

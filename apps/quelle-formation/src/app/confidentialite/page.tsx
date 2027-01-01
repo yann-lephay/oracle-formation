@@ -30,7 +30,7 @@ export default function ConfidentialitePage() {
             Politique de confidentialité
           </h1>
           <p className="mt-3 text-muted-foreground text-lg">
-            Dernière mise à jour : mars 2026
+            Dernière mise à jour : janvier 2027
           </p>
         </div>
       </section>
@@ -113,12 +113,15 @@ export default function ConfidentialitePage() {
                 5. Partage des données
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                Vos données personnelles ne sont jamais vendues. L&apos;hébergeur traite les
-                requêtes nécessaires à la diffusion du site :
+                Vos données personnelles ne sont jamais vendues. Nos prestataires techniques
+                traitent les requêtes nécessaires à la diffusion du site :
               </p>
               <ul className="list-disc pl-6 text-muted-foreground leading-relaxed space-y-1">
                 <li>
-                  <strong>Vercel Inc.</strong> (hébergement)
+                  <strong>netcup GmbH</strong> (hébergement, Allemagne)
+                </li>
+                <li>
+                  <strong>Cloudflare</strong> (réseau de diffusion de contenu et protection du trafic)
                 </li>
               </ul>
             </div>
@@ -175,8 +178,8 @@ export default function ConfidentialitePage() {
               </h2>
               <p className="text-muted-foreground leading-relaxed">
                 Nous mettons en œuvre des mesures techniques et organisationnelles appropriées
-                pour protéger vos données : chiffrement HTTPS, hébergement sécurisé (Vercel),
-                accès restreint aux données.
+                pour protéger vos données : chiffrement HTTPS, hébergement en Allemagne
+                (netcup), protection du trafic (Cloudflare), accès restreint aux données.
               </p>
             </div>
 

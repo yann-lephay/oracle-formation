@@ -4,17 +4,21 @@
 # --- Stage 1: Build ---
 FROM node:22-alpine AS builder
 
-ARG BUILD_APP
-RUN test -n "$BUILD_APP" || (echo "ERROR: BUILD_APP arg is required" && exit 1)
-
 WORKDIR /app
 
-# Copy the entire monorepo (needed for workspace resolution)
+# Manifests only, so the npm ci layer stays cached until dependencies change
 COPY package.json package-lock.json ./
-COPY apps/ apps/
+COPY apps/quelle-formation/package.json apps/quelle-formation/
+COPY apps/deplacement-pro/package.json apps/deplacement-pro/
 
 # Install dependencies at monorepo root (resolves workspaces)
 RUN npm ci
+
+# Declared after npm ci so both apps share the dependency layer
+ARG BUILD_APP
+RUN test -n "$BUILD_APP" || (echo "ERROR: BUILD_APP arg is required" && exit 1)
+
+COPY apps/ apps/
 
 # Build the target app (standalone → produces apps/$BUILD_APP/.next/standalone/)
 RUN cd apps/$BUILD_APP && npm run build

@@ -1,0 +1,12 @@
+.git
+.github
+.agents
+.claude
+**/node_modules
+**/.next
+**/out
+**/.DS_Store
+**/.env*.local
+docs/
+output/
+*.md

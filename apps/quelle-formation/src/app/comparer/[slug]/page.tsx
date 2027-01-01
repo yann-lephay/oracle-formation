@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { Trophy, ArrowRight, Award, CheckCircle2, Minus } from "lucide-react";
 import { comparisons, getComparisonBySlug } from "@/lib/data/comparisons";
 import { getOrganismeBySlug } from "@/lib/data/organismes";
-import { generateBreadcrumbSchema, generateFAQSchema, getArticleSchema, BUILD_DATE_FR } from "@/lib/structured-data";
+import { generateBreadcrumbSchema, generateFAQSchema, getArticleSchema, CONTENT_UPDATED_AT_FR } from "@/lib/structured-data";
 import { seoConfig } from "@/lib/seo-config";
 
 interface PageProps {
@@ -304,7 +304,7 @@ export default async function ComparerPage({ params }: PageProps) {
 
             <div className="container-narrow mx-auto px-4">
                 <p className="text-xs text-muted-foreground mt-8 mb-2">
-                    Dernière mise à jour : {BUILD_DATE_FR}
+                    Dernière mise à jour : {CONTENT_UPDATED_AT_FR}
                 </p>
                 <ArticleDisclosure />
             </div>

@@ -5,9 +5,15 @@ import type { Guide } from "./data/guides";
 import type { BlogPost } from "./data/blog";
 import type { GlossaryTerm } from "./data/glossaire";
 
-export const BUILD_DATE = new Date().toISOString().split("T")[0];
-/** Date de build formatée pour affichage (ex: "3 avril 2026") */
-export const BUILD_DATE_FR = new Date().toLocaleDateString("fr-FR", {
+/**
+ * Dernière révision éditoriale des fiches et comparatifs (pas la date du build).
+ * À avancer uniquement quand leur contenu visible change.
+ */
+export const CONTENT_UPDATED_AT = "2026-12-20";
+
+/** Même date, formatée pour affichage (ex: "20 décembre 2026") */
+export const CONTENT_UPDATED_AT_FR = new Date(CONTENT_UPDATED_AT).toLocaleDateString("fr-FR", {
+  timeZone: "UTC",
   year: "numeric",
   month: "long",
   day: "numeric",
@@ -267,7 +273,7 @@ export function getArticleSchema(article: {
       height: 630,
     },
     datePublished: article.datePublished ?? "2026-03-01",
-    dateModified: article.dateModified ?? BUILD_DATE,
+    dateModified: article.dateModified ?? CONTENT_UPDATED_AT,
     author: {
       "@type": "Organization",
       name: seoConfig.siteName,

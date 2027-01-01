@@ -47,7 +47,7 @@ const criteria = [
     title: "Avis et satisfaction",
     weight: "15 %",
     description:
-      "Note moyenne des anciens élèves, analyse qualitative des retours (points forts/faibles récurrents), taux de recommandation. Nous croisons plusieurs sources : Google, Trustpilot, Course Report, avis certifiés.",
+      "Note moyenne des anciens élèves, analyse qualitative des retours (points forts/faibles récurrents), taux de recommandation. Nous croisons plusieurs sources : Google, Trustpilot, Course Report.",
   },
   {
     icon: Target,
@@ -69,7 +69,7 @@ const sources = [
   "Sites officiels des organismes de formation",
   "Base France Compétences (certifications RNCP)",
   "Liste officielle Qualiopi (data.gouv.fr)",
-  "Avis vérifiés : Google Business, Trustpilot, Course Report",
+  "Avis publics : Google Business, Trustpilot, Course Report",
   "Rapports d'insertion professionnelle publiés par les organismes",
   "Enquêtes publiques (DARES, Cereq, France Travail)",
 ];

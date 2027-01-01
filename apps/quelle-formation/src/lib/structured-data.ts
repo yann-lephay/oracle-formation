@@ -4,11 +4,15 @@
 
 import { seoConfig } from "./seo-config";
 
-/** Date ISO du build (ex: "2026-04-03") */
-export const BUILD_DATE = new Date().toISOString().split("T")[0];
+/**
+ * Dernière révision éditoriale des fiches et comparatifs (pas la date du build).
+ * À avancer uniquement quand leur contenu visible change.
+ */
+export const CONTENT_UPDATED_AT = "2026-12-20";
 
-/** Date de build formatée pour affichage (ex: "3 avril 2026") */
-export const BUILD_DATE_FR = new Date().toLocaleDateString("fr-FR", {
+/** Même date, formatée pour affichage (ex: "20 décembre 2026") */
+export const CONTENT_UPDATED_AT_FR = new Date(CONTENT_UPDATED_AT).toLocaleDateString("fr-FR", {
+  timeZone: "UTC",
   year: "numeric",
   month: "long",
   day: "numeric",
@@ -25,8 +29,8 @@ export function generateOrganizationSchema() {
         logo: {
             "@type": "ImageObject",
             url: `${seoConfig.siteUrl}${seoConfig.logo}`,
-            width: 512,
-            height: 512,
+            width: 1024,
+            height: 1024,
         },
         contactPoint: {
             "@type": "ContactPoint",
@@ -45,11 +49,12 @@ export function generateWebsiteSchema() {
     return {
         "@context": "https://schema.org",
         "@type": "WebSite",
+        "@id": `${seoConfig.siteUrl}/#website`,
         name: seoConfig.siteName,
         url: seoConfig.siteUrl,
         description: seoConfig.defaultDescription,
         inLanguage: seoConfig.language,
-        isPartOf: { "@id": `${seoConfig.siteUrl}/#organization` },
+        publisher: { "@id": `${seoConfig.siteUrl}/#organization` },
     };
 }
 
@@ -81,39 +86,6 @@ export function generateWebPageSchema(url: string, imageUrl?: string) {
         },
         isPartOf: { "@id": `${seoConfig.siteUrl}/#website` },
         inLanguage: seoConfig.language,
-    };
-}
-
-export function generateCourseSchema(params: {
-    name: string;
-    description: string;
-    provider: string;
-    providerUrl: string;
-    url: string;
-    price?: string;
-    duration?: string;
-}) {
-    return {
-        "@context": "https://schema.org",
-        "@type": "Course",
-        name: params.name,
-        description: params.description,
-        provider: {
-            "@type": "Organization",
-            name: params.provider,
-            url: params.providerUrl,
-        },
-        url: params.url,
-        ...(params.price && {
-            offers: {
-                "@type": "Offer",
-                price: params.price,
-                priceCurrency: "EUR",
-            },
-        }),
-        ...(params.duration && {
-            timeRequired: params.duration,
-        }),
     };
 }
 
@@ -308,7 +280,7 @@ export function getArticleSchema(article: {
             height: 630,
         },
         datePublished: article.datePublished ?? "2026-02-23",
-        dateModified: article.dateModified ?? BUILD_DATE,
+        dateModified: article.dateModified ?? CONTENT_UPDATED_AT,
         author: {
             "@type": "Organization",
             name: seoConfig.siteName,

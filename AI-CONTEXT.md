@@ -17,8 +17,8 @@ oracle-formation/
 ## Stack
 
 - Next.js 16.1.6 (App Router) + TypeScript + Tailwind CSS v4
-- Framer Motion, Lucide React
-- Vercel Analytics + SpeedInsights
+- Lucide React
+- Mesure agrégée sans cookie (`CookieFreeEvents.tsx` → `cockpit.diciavous.fr`)
 - Pure SSG (revalidate = false) — pas de DB, pas d'auth
 - Data 100% TypeScript dans `src/lib/data/`
 
@@ -41,7 +41,6 @@ oracle-formation/
 - `/glossaire/[slug]` — 10 termes
 
 ### Design
-- Brand kit : `src/quelleformation-brand-kit/`
 - Couleurs : Teal (#006C71) accent + Coral (#FF7E6B) primary
 - Fonts : Urbanist (heading) + DM Sans (body) + Source Code Pro (mono)
 
@@ -66,7 +65,6 @@ oracle-formation/
 - `/go/[slug]` — link cloaking affiliation
 
 ### Design
-- Brand kit : `src/deplacement-pro-brand-kit/`
 - Couleurs : Steel blue (#2A5A6D) primary + Plum (#A04E6D) accent
 - Fonts : Urbanist (heading) + DM Sans (body) + JetBrains Mono (mono)
 
@@ -76,7 +74,7 @@ oracle-formation/
 - sitemap.ts : toutes les routes couvertes, revalidate = false
 - max-image-preview:large dans layout.tsx
 - JSON-LD : Organization, WebSite, WebPage (primaryImageOfPage + Speakable), FAQ, Breadcrumb
-- QF specifique : Course, EducationalOrganization, Article, Guide, Glossary, Comparison
+- QF specifique : EducationalOrganization, Article, Guide, Glossary, Comparison
 - DP specifique : SoftwareApplication, BlogPosting, Comparison, Guide, Glossary
 - OG images dynamiques (opengraph-image.tsx) sur toutes les routes dynamiques
 - SourceCitations E-E-A-T sur pages solution/organisme
