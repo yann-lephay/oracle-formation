@@ -7,13 +7,13 @@ import { generateBreadcrumbSchema } from "@/lib/structured-data";
 import { seoConfig } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
-  title: "Comparatifs Déplacement Pro 2026",
+  title: "Comparatifs Déplacement Pro 2027",
   description:
     "Comparatifs détaillés des solutions de déplacement professionnel : Navan vs TravelPerk, Mooncard vs Spendesk, SAP Concur vs Expensya. Prix, fonctionnalités, verdict.",
   alternates: { canonical: `${seoConfig.siteUrl}/comparer` },
   openGraph: {
     images: [seoConfig.ogImage],
-    title: "Comparatifs Déplacement Pro 2026",
+    title: "Comparatifs Déplacement Pro 2027",
     description:
       "Comparatifs détaillés des solutions de déplacement professionnel.",
     url: `${seoConfig.siteUrl}/comparer`,
