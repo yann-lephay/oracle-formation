@@ -5,10 +5,12 @@ import type { ReactNode } from "react";
 interface OrganismeOutboundLinkProps {
   href: string;
   isAffiliate: boolean;
+  /** Partenaire commercial en lien direct : suivi « partner », lien laissé dofollow. */
+  isPartner?: boolean;
   organismeSlug: string;
   pageType: "organisme" | "formation" | "formation_ville";
   pageSlug: string;
-  position: "hero" | "bottom" | "listing";
+  position: "hero" | "bottom" | "listing" | "spotlight";
   className: string;
   children: ReactNode;
 }
@@ -16,6 +18,7 @@ interface OrganismeOutboundLinkProps {
 export function OrganismeOutboundLink({
   href,
   isAffiliate,
+  isPartner = false,
   organismeSlug,
   pageType,
   position,
@@ -28,7 +31,7 @@ export function OrganismeOutboundLink({
       target="_blank"
       rel={isAffiliate ? "sponsored nofollow noopener noreferrer" : "noopener noreferrer"}
       data-usine-event="vendor_outbound"
-      data-usine-relationship={isAffiliate ? "affiliate" : "editorial"}
+      data-usine-relationship={isAffiliate ? "affiliate" : isPartner ? "partner" : "editorial"}
       data-usine-target={organismeSlug}
       data-usine-placement={`${pageType}-${position}`}
       className={className}

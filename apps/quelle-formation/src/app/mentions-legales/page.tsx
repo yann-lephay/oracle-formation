@@ -30,7 +30,7 @@ export default function MentionsLegalesPage() {
             Mentions légales
           </h1>
           <p className="mt-3 text-muted-foreground text-lg">
-            Dernière mise à jour : mars 2026
+            Dernière mise à jour : janvier 2027
           </p>
         </div>
       </section>
@@ -49,6 +49,7 @@ export default function MentionsLegalesPage() {
                 <p><strong>Nom :</strong> LEPHAY Yann</p>
                 <p><strong>Statut :</strong> Entrepreneur individuel (Auto-entrepreneur)</p>
                 <p><strong>SIRET :</strong> 899 650 204 00022</p>
+                <p><strong>TVA intracommunautaire :</strong> FR23899650204</p>
                 <p><strong>Adresse :</strong> 53 Avenue Charles de Gaulle, 57530 Courcelles-Chaussy, France</p>
                 <p><strong>Email :</strong> info@yann-lephay.com</p>
                 <p><strong>Directeur de la publication :</strong> LEPHAY Yann</p>
@@ -107,10 +108,9 @@ export default function MentionsLegalesPage() {
                 5. Cookies
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                Le site utilise des cookies à des fins de mesure d&apos;audience (Vercel Analytics)
-                et d&apos;amélioration de l&apos;expérience utilisateur. Ces cookies sont anonymes et
-                ne permettent pas d&apos;identifier personnellement un visiteur. Vous pouvez
-                configurer votre navigateur pour refuser les cookies.
+                La mesure d&apos;audience agrégée n&apos;utilise ni cookie, ni stockage local, ni
+                identifiant persistant. Aucun cookie publicitaire, analytique ou de pistage
+                n&apos;est déposé par le site pour cette mesure.
               </p>
             </div>
 

@@ -22,6 +22,7 @@ import { generateFAQSchema, generateBreadcrumbSchema, generateItemListSchema } f
 import { seoConfig } from "@/lib/seo-config";
 import { ComparisonCta } from "@/components/ComparisonCta";
 import { OrganismeFilters } from "@/components/OrganismeFilters";
+import { OrganismeOutboundLink } from "@/components/OrganismeOutboundLink";
 
 interface PageProps {
     params: Promise<{ domaine: string }>;
@@ -270,14 +271,18 @@ export default async function FormationDomainePage({ params }: PageProps) {
                                         Consulter notre fiche
                                         <ArrowRight className="h-4 w-4" />
                                     </Link>
-                                    <a
+                                    <OrganismeOutboundLink
                                         href={anglify.trackingUrl ?? anglify.website}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
+                                        isAffiliate={false}
+                                        isPartner={anglify.commercialPartner}
+                                        organismeSlug={anglify.slug}
+                                        pageType="formation"
+                                        pageSlug={slug}
+                                        position="spotlight"
                                         className="btn-secondary w-full"
                                     >
                                         Voir Anglify
-                                    </a>
+                                    </OrganismeOutboundLink>
                                 </div>
                             </div>
                         </div>
@@ -320,15 +325,19 @@ export default async function FormationDomainePage({ params }: PageProps) {
                                 </div>
 
                                 <div className="md:w-64">
-                                    <a
+                                    <OrganismeOutboundLink
                                         href="https://clic-campus.fr/formation-anglais-en-ligne-cpf/"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
+                                        isAffiliate={false}
+                                        isPartner
+                                        organismeSlug="clic-campus"
+                                        pageType="formation"
+                                        pageSlug={slug}
+                                        position="spotlight"
                                         className="btn-primary w-full"
                                     >
                                         Découvrir Clic Campus
                                         <ArrowRight className="h-4 w-4" />
-                                    </a>
+                                    </OrganismeOutboundLink>
                                 </div>
                             </div>
                         </div>

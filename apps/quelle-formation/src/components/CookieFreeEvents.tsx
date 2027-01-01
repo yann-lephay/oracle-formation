@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 const endpoint = process.env.NEXT_PUBLIC_PORTFOLIO_EVENT_ENDPOINT
-  ?? "https://cockpit-gamma-ten.vercel.app/api/events";
+  ?? "https://cockpit.diciavous.fr/api/events";
 
 type EventType = "page_view" | "vendor_interest" | "vendor_outbound" | "contact_click" | "lead_start" | "lead_submit";
 type Relationship = "editorial" | "affiliate" | "partner" | "";

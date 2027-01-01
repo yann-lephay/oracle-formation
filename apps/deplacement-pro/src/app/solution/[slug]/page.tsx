@@ -12,7 +12,7 @@ import {
   generateFAQSchema,
   generateBreadcrumbSchema,
   getArticleSchema,
-  BUILD_DATE_FR,
+  CONTENT_UPDATED_AT_FR,
 } from "@/lib/structured-data";
 import { seoConfig } from "@/lib/seo-config";
 import { SourceCitations } from "@/components/SourceCitations";
@@ -267,7 +267,7 @@ export default async function SolutionPage({
       {/* Date + SourceCitations */}
       <div className="max-w-6xl mx-auto px-4">
         <p className="text-xs text-muted-foreground mt-8 mb-2">
-          Dernière mise à jour : {BUILD_DATE_FR}
+          Dernière mise à jour : {CONTENT_UPDATED_AT_FR}
         </p>
         <SourceCitations sources={sol.sources ?? [
           { label: `${sol.name} — site officiel`, url: sol.website, date: "30 août 2026" },

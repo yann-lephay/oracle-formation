@@ -21,6 +21,7 @@ export default function MentionsLegalesPage() {
             <p className="text-sm text-muted-foreground leading-relaxed">
               DeplacementPro.fr est édité par Yann LEPHAY, entrepreneur individuel.<br />
               SIRET : 899 650 204 00022<br />
+              TVA intracommunautaire : FR23899650204<br />
               Adresse : 53 Avenue Charles de Gaulle, 57530 Courcelles-Chaussy, France<br />
               Directeur de la publication : Yann LEPHAY<br />
               Contact : info@yann-lephay.com

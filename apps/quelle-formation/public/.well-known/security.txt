@@ -1,3 +1,3 @@
-Contact: mailto:contact@quelleformationpro.fr
-Expires: 2027-03-13T00:00:00.000Z
+Contact: mailto:info@yann-lephay.com
+Expires: 2028-01-01T00:00:00.000Z
 Preferred-Languages: fr, en

@@ -10,7 +10,7 @@ import {
   generateFAQSchema,
   generateBreadcrumbSchema,
   getArticleSchema,
-  BUILD_DATE_FR,
+  CONTENT_UPDATED_AT_FR,
 } from "@/lib/structured-data";
 import { seoConfig } from "@/lib/seo-config";
 
@@ -224,7 +224,7 @@ export default async function ComparerPage({
             ))}
           </div>
           <p className="text-xs text-muted-foreground mt-8 mb-2">
-            Dernière mise à jour : {BUILD_DATE_FR}
+            Dernière mise à jour : {CONTENT_UPDATED_AT_FR}
           </p>
           <ArticleDisclosure />
         </div>

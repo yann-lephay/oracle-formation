@@ -7,7 +7,7 @@ import { MapPin, ArrowRight, CheckCircle2, Clock, Euro, Award, Monitor, Building
 import { domaines, getDomaineBySlug } from "@/lib/data/domaines";
 import { getOrganismesByDomaineAndVille } from "@/lib/data/organismes";
 import { topVilles, getVilleBySlug } from "@/lib/data/villes";
-import { generateBreadcrumbSchema, generateFAQSchema, generateItemListSchema, generateCourseSchema } from "@/lib/structured-data";
+import { generateBreadcrumbSchema, generateFAQSchema, generateItemListSchema } from "@/lib/structured-data";
 import { seoConfig } from "@/lib/seo-config";
 import type { Organisme } from "@/lib/data/organismes";
 import { OrganismeOutboundLink } from "@/components/OrganismeOutboundLink";
@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         title = `${getNoindexFormationLabel(domaine.slug, domaine.name)} ${ville.metaSuffix}`;
     }
     const description = isNoindex
-        ? getNoindexFormationVilleDescription(domaine.slug, domaine.name, ville.name)
+        ? getNoindexFormationVilleDescription(domaine.slug, domaine.name, ville.name, remote.length)
         : `Comparez ${totalCount} formations ${domaine.name.toLowerCase()} ${ville.metaSuffix} en 2026.${local.length > 0 ? ` ${local.length} organismes avec campus ${ville.metaSuffix}.` : ""} Prix, avis, CPF. Trouvez la meilleure formation.`;
 
     return {
@@ -241,20 +241,6 @@ export default async function FormationVillePage({ params }: PageProps) {
                             __html: JSON.stringify(generateFAQSchema(faqItems)),
                         }}
                     />
-                    <script
-                        type="application/ld+json"
-                        dangerouslySetInnerHTML={{
-                            __html: JSON.stringify(
-                                generateCourseSchema({
-                                    name: `Formation ${domaine.name} ${ville.metaSuffix}`,
-                                    description: `Comparatif des ${totalCount} formations ${domaine.name.toLowerCase()} ${ville.metaSuffix} en 2026. Prix : ${domaine.priceRange}. Durée : ${domaine.averageDuration}.`,
-                                    provider: seoConfig.siteName,
-                                    providerUrl: seoConfig.siteUrl,
-                                    url: `${seoConfig.siteUrl}/formation/${dSlug}/${vSlug}`,
-                                })
-                            ),
-                        }}
-                    />
                 </>
             )}
             <script
@@ -293,7 +279,7 @@ export default async function FormationVillePage({ params }: PageProps) {
 
                         <div className="flex items-center gap-3 mb-4">
                             <span className={`badge ${isNoindex ? "" : "badge-cpf"}`}>
-                                {isNoindex ? "Aucune offre référencée" : "Éligible CPF"}
+                                {!isNoindex ? "Éligible CPF" : remote.length > 0 ? "À distance uniquement" : "Aucune offre référencée"}
                             </span>
                             <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
                                 <MapPin className="w-4 h-4" />
@@ -306,7 +292,9 @@ export default async function FormationVillePage({ params }: PageProps) {
                         </h1>
 
                         <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
-                            {isNoindex ? (
+                            {isNoindex && remote.length > 0 ? (
+                                <>Nous ne référençons aucun organisme avec campus {ville.metaSuffix} pour cette formation. {remote.length > 1 ? `${remote.length} organismes de notre comparatif la proposent` : "Un organisme de notre comparatif la propose"} à distance, accessible depuis {ville.name}.</>
+                            ) : isNoindex ? (
                                 <>Nous ne référençons actuellement aucun organisme, sur campus ou à distance, pour cette combinaison. La page reste accessible pour vous orienter, mais elle n&apos;est pas proposée aux moteurs comme résultat de recherche.</>
                             ) : local.length > 0 ? (
                                 <>{local.length} organisme{local.length > 1 ? "s" : ""} avec campus {ville.metaSuffix} et {remote.length} en distanciel proposent des formations {domaine.name.toLowerCase()} en {new Date().getFullYear()}. Tous certifiés Qualiopi, éligibles CPF.</>
@@ -347,10 +335,12 @@ export default async function FormationVillePage({ params }: PageProps) {
                     <div className="container-narrow mx-auto px-4">
                         <div className="max-w-3xl glass-card p-6">
                             <h2 className="text-xl font-extrabold text-foreground mb-3">
-                                Continuer sans fausse liste locale
+                                {remote.length > 0 ? "Comparer les formations à distance" : "Continuer sans fausse liste locale"}
                             </h2>
                             <p className="text-muted-foreground leading-relaxed mb-5">
-                                Consultez le guide national pour comparer les formats, les financements et les organismes réellement référencés. Une page locale ne sera remise dans le sitemap que lorsqu&apos;une offre accessible et vérifiable y apportera une valeur propre.
+                                {remote.length > 0
+                                    ? "Consultez le guide national pour comparer les formats, les financements et tous les organismes présentés. Ces formations se suivent à distance, quelle que soit votre ville."
+                                    : "Consultez le guide national pour comparer les formats, les financements et les organismes réellement référencés. Une page locale ne sera remise dans le sitemap que lorsqu'une offre accessible et vérifiable y apportera une valeur propre."}
                             </p>
                             <Link href={`/formation/${dSlug}`} className="btn-primary text-sm inline-flex">
                                 Voir le guide national

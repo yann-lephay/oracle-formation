@@ -16,7 +16,7 @@ export default function ConfidentialitePage() {
           </h1>
 
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Dernière mise à jour : août 2026. Cette politique décrit comment
+            Dernière mise à jour : janvier 2027. Cette politique décrit comment
             DeplacementPro.fr collecte, utilise et protège vos données personnelles,
             conformément au RGPD.
           </p>
@@ -86,7 +86,8 @@ export default function ConfidentialitePage() {
               Sous-traitants
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              • Vercel Inc. (hébergement) — États-Unis, clauses contractuelles types<br />
+              • netcup GmbH (hébergement) — Allemagne<br />
+              • Cloudflare (réseau de diffusion de contenu et protection du trafic)<br />
               • Notre prestataire de messagerie, uniquement si vous nous contactez par email
             </p>
           </div>

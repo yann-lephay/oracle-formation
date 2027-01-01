@@ -36,6 +36,7 @@ const scriptPath = fileURLToPath(import.meta.url);
 if (process.argv.includes("--mutations")) {
   for (const mutation of [
     "drop-noindex-route",
+    "restore-anglais-false-empty-copy",
     "restore-home-claim",
     "restore-home-vendor-corpus",
     "restore-truth-guide-vendor",
@@ -82,7 +83,7 @@ const expectedNoindexKeys = [
 ] as const;
 
 const mutation = process.env.GAP14_MUTATION;
-const cockpitOrigin = "https://cockpit-gamma-ten.vercel.app";
+const cockpitOrigin = "https://cockpit.diciavous.fr";
 const trackerFiles = [
   "apps/quelle-formation/src/components/CookieFreeEvents.tsx",
   "apps/deplacement-pro/src/components/CookieFreeEvents.tsx",
@@ -113,7 +114,11 @@ for (const key of policyKeys) {
   const [domaineSlug, villeSlug] = key.split("/");
   const offers = getOrganismesByDomaineAndVille(domaineSlug, villeSlug);
   assert.equal(offers.local.length, 0, `${key} unexpectedly has a local offer`);
-  assert.equal(offers.remote.length, 0, `${key} unexpectedly has a remote offer`);
+  assert.deepEqual(
+    offers.remote.map((organisme) => organisme.slug),
+    domaineSlug === "langues-anglais" ? ["anglify"] : [],
+    `${key} has an unexpected remote offer`,
+  );
   assert.equal(isNoindexFormationVille(domaineSlug, villeSlug), true, `${key} is not governed by the policy`);
 }
 
@@ -130,7 +135,7 @@ const qfSitemapCount =
   qfPersonas.length +
   metiers.length +
   qfGlossary.length;
-assert.equal(qfSitemapCount, 248, "QF sitemap target must be 248 URLs");
+assert.equal(qfSitemapCount, 249, "QF sitemap target must be 249 URLs");
 
 for (const org of organismes) {
   assert.ok(!("rating" in org) && !("reviewCount" in org), `${org.slug} exposes an unsourced rating`);
@@ -143,12 +148,15 @@ assert.doesNotMatch(
 
 let qfCitySource = readFileSync("apps/quelle-formation/src/app/formation/[domaine]/[ville]/page.tsx", "utf8");
 if (mutation === "restore-qf-noindex-title-case") qfCitySource = qfCitySource.replace("Formation d'anglais professionnel", "Formation Anglais Professionnel");
+if (mutation === "restore-anglais-false-empty-copy") qfCitySource = qfCitySource.replaceAll("isNoindex && remote.length > 0", "false");
 const qfDomainSource = readFileSync("apps/quelle-formation/src/app/formation/[domaine]/page.tsx", "utf8");
 const qfSitemapSource = readFileSync("apps/quelle-formation/src/app/sitemap.ts", "utf8");
 let qfLayoutSource = readFileSync("apps/quelle-formation/src/app/layout.tsx", "utf8");
 if (mutation === "restore-qf-global-keywords") qfLayoutSource += "\nkeywords: ['formation professionnelle']";
 assert.match(qfCitySource, /robots: isNoindex \? \{ index: false, follow: true \}/);
 assert.match(qfCitySource, /Aucune offre référencée/);
+assert.match(qfCitySource, /remote\.length > 0 \? "À distance uniquement"/);
+assert.match(qfCitySource, /isNoindex && remote\.length > 0 \?/, "cities with a remote offer must not claim that no provider exists");
 assert.match(qfCitySource, /!isNoindexFormationVille\(dSlug, v\.slug\)/);
 assert.match(qfDomainSource, /!isNoindexFormationVille\(slug, ville\.slug\)/);
 assert.match(qfSitemapSource, /!isNoindexFormationVille\(d\.slug, v\.slug\)/);
@@ -157,10 +165,10 @@ assert.equal(
   "Aucun organisme proposant une formation Excel et bureautique n'est actuellement référencé à Paris. Consultez le guide national et les villes avec une offre vérifiée.",
 );
 assert.equal(
-  getNoindexFormationVilleDescription("langues-anglais", "Anglais Professionnel", "Lyon"),
-  "Aucun organisme proposant une formation d'anglais professionnel n'est actuellement référencé à Lyon. Consultez le guide national et les villes avec une offre vérifiée.",
+  getNoindexFormationVilleDescription("langues-anglais", "Anglais Professionnel", "Lyon", 1),
+  "Aucun campus référencé à Lyon pour une formation d'anglais professionnel, mais un organisme accessible à distance. Consultez aussi le guide national.",
 );
-assert.match(qfCitySource, /getNoindexFormationVilleDescription\(domaine\.slug, domaine\.name, ville\.name\)/);
+assert.match(qfCitySource, /getNoindexFormationVilleDescription\(domaine\.slug, domaine\.name, ville\.name, remote\.length\)/);
 for (const label of [
   "Formation d'anglais professionnel",
   "Formation en santé et sécurité au travail",
